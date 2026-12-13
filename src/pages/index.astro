@@ -1,0 +1,87 @@
+---
+import Base from "../layouts/Base.astro";
+import PaperItem from "../components/PaperItem.astro";
+import { SITE } from "../data/site";
+import { papers } from "../data/papers";
+
+const personLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Michael Beichen Huang",
+  alternateName: ["黄北辰", "Beichen Huang"],
+  jobTitle: "Assistant Research Fellow",
+  email: `mailto:${SITE.email}`,
+  url: SITE.url,
+  affiliation: [
+    {
+      "@type": "Organization",
+      name: "Shanghai University of Finance and Economics",
+      department: "College of Public Finance and Investment",
+    },
+  ],
+  alumniOf: [{ "@type": "Organization", name: "Peking University" }],
+  knowsAbout: [
+    "bankruptcy law",
+    "judicial efficiency",
+    "personal insolvency",
+    "law and finance",
+    "institutional economics",
+  ],
+  sameAs: SITE.sameAs,
+};
+---
+
+<Base
+  title="Michael Beichen Huang — Bankruptcy, Judicial Efficiency, and Corporate Finance"
+  description="Michael Beichen Huang (黄北辰) is an assistant research fellow at Shanghai University of Finance and Economics. He studies China's transition from a bankruptcy statute on paper to an institution that actually processes failure, and what that transition does to credit and to entrepreneurship."
+  path="/"
+  jsonLd={personLd}
+>
+  <section class="hero">
+    <h1>Michael Beichen Huang</h1>
+    <p class="role">
+      <span>Assistant Research Fellow, College of Public Finance and Investment</span>
+      <span>Shanghai University of Finance and Economics</span>
+    </p>
+
+    <p>
+      China's Enterprise Bankruptcy Law took effect in 2007. For most of the
+      following decade, courts accepted relatively few corporate bankruptcy
+      cases. Around 2016 the number began to rise sharply.
+    </p>
+
+    <p>
+      The statute itself did not change. What changed was the machinery around
+      it: specialized bankruptcy tribunals were established, judicial auctions
+      moved online, and central policy gave sustained support to building the
+      institution. My research follows that turning point — how a system for
+      handling business failure was built and put to work, and how its
+      operation shapes the way firms borrow and whether people dare to start
+      something.
+    </p>
+
+    <p>
+      The papers below take it apart one mechanism at a time: who drives
+      implementation, what happens when the auction floor moves online, what
+      faster resolution is worth to a lender choosing between a one-year loan
+      and a ten-year one, and whether protecting failed entrepreneurs produces
+      more of them.
+    </p>
+
+    <p class="quicklinks">
+      <a href={`mailto:${SITE.email}`}>Email</a>
+      <span class="sep">·</span>
+      <a href="/cv/">Curriculum Vitae</a>
+      <span class="sep">·</span>
+      <a href="/zh/">中文</a>
+    </p>
+  </section>
+
+  <h2>Papers</h2>
+  {papers.map((paper) => <PaperItem paper={paper} />)}
+
+  <p class="rule-top small">
+    Abstracts, DOI links and BibTeX on each paper page. The complete record is
+    on the <a href="/publications/">publications page</a>.
+  </p>
+</Base>

@@ -1,0 +1,143 @@
+---
+import Base from "../layouts/Base.astro";
+import { SITE } from "../data/site";
+import { papers, byStatus, authorLine } from "../data/papers";
+
+const published = byStatus("published");
+const working = [
+  ...byStatus("rr"),
+  ...byStatus("working"),
+  ...byStatus("inprogress"),
+];
+
+const education = [
+  {
+    degree: "Ph.D. in Economics",
+    school: "Peking University, National School of Development",
+    year: "2024",
+  },
+  {
+    degree: "B.A. in Law (Politics, Economics and Philosophy)",
+    school: "Peking University, Yuanpei College",
+    year: "2019",
+  },
+];
+
+const positions = [
+  {
+    role: "Assistant Research Fellow",
+    place: "College of Public Finance and Investment, Shanghai University of Finance and Economics",
+    period: "Sep 2024 – present",
+  },
+];
+
+const visits = [
+  {
+    role: "Visiting Scholar",
+    place: "University of North Carolina at Chapel Hill",
+    period: "2022 (7 months)",
+  },
+  {
+    role: "Exchange Student",
+    place: "Waseda University, Japan",
+    period: "2016 (6 months)",
+  },
+];
+
+const fields = [
+  "Institutional economics",
+  "Law and economics",
+  "Corporate finance",
+  "Bankruptcy and insolvency",
+  "Public finance",
+];
+---
+
+<Base
+  title="Curriculum Vitae — Michael Beichen Huang"
+  description="Curriculum vitae of Michael Beichen Huang: Ph.D. in Economics from Peking University, assistant research fellow at Shanghai University of Finance and Economics, research on bankruptcy and judicial efficiency."
+  path="/cv/"
+>
+  <h1>Curriculum Vitae</h1>
+  <p class="small" style="margin-bottom:2rem">
+    Michael Beichen Huang (黄北辰) · <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+  </p>
+
+  <h2 style="margin-top:2rem">Research fields</h2>
+  <p>{fields.join(" · ")}</p>
+
+  <h2>Academic positions</h2>
+  {
+    positions.map((p) => (
+      <div class="paper">
+        <h3 class="paper-title">{p.role}</h3>
+        <p class="paper-meta">{p.place}</p>
+        <p class="paper-meta">{p.period}</p>
+      </div>
+    ))
+  }
+
+  <h2>Education</h2>
+  {
+    education.map((e) => (
+      <div class="paper">
+        <h3 class="paper-title">{e.degree}</h3>
+        <p class="paper-meta">{e.school}</p>
+        <p class="paper-meta">{e.year}</p>
+      </div>
+    ))
+  }
+
+  <h2>Visiting appointments</h2>
+  {
+    visits.map((v) => (
+      <div class="paper">
+        <h3 class="paper-title">{v.role}</h3>
+        <p class="paper-meta">{v.place}</p>
+        <p class="paper-meta">{v.period}</p>
+      </div>
+    ))
+  }
+
+  <h2>Publications</h2>
+  {
+    published.map((p) => (
+      <div class="paper">
+        <h3 class="paper-title">
+          <a href={`/research/${p.slug}/`}>{p.title}</a>
+        </h3>
+        <p class="paper-meta">{authorLine(p, "en")}</p>
+        <p class="paper-meta">
+          <span class="venue">{p.venue}</span>
+          {p.volume ? `, ${p.volume}` : ""}
+          {p.pages ? `, ${p.pages}` : ""} ({p.year})
+        </p>
+      </div>
+    ))
+  }
+
+  <h2>Working papers and work in progress</h2>
+  {
+    working.map((p) => (
+      <div class="paper">
+        <h3 class="paper-title">
+          <a href={`/research/${p.slug}/`}>{p.title}</a>
+        </h3>
+        <p class="paper-meta">{authorLine(p, "en")}</p>
+        <p class="paper-meta">
+          {p.venue && <span class="venue">{p.venue}, </span>}
+          {p.year}
+        </p>
+      </div>
+    ))
+  }
+
+  <h2>Teaching</h2>
+  <p>公共经济理论 (Public Economics Theory), doctoral.</p>
+  <p>法律与制度经济学 (Law and Institutional Economics), doctoral.</p>
+  <p>财政学 (Public Finance), undergraduate.</p>
+
+  <p class="rule-top small">
+    Last updated {SITE.lastUpdated}. A PDF version is available on request.
+  </p>
+</Base>

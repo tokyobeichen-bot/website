@@ -1,0 +1,40 @@
+---
+import Base from "../../layouts/Base.astro";
+import PaperItem from "../../components/PaperItem.astro";
+import { papers, TOPICS } from "../../data/papers";
+
+const groups = TOPICS.map((t) => ({
+  ...t,
+  items: papers.filter((p) => p.topics.includes(t.name)),
+})).filter((g) => g.items.length > 0);
+---
+
+<Base
+  title="Research — Michael Beichen Huang"
+  description="Research by Michael Beichen Huang on China's bankruptcy transition: judicial efficiency, online judicial auctions, corporate debt maturity, and personal insolvency."
+  path="/research/"
+>
+  <h1>Research</h1>
+  <p style="font-size:1.02rem">
+    China's Enterprise Bankruptcy Law took effect in 2007, and for most of the
+    following decade relatively few corporate bankruptcy cases reached the
+    courts. The institution that now handles failure was assembled piece by
+    piece after 2016, and each piece left a trace in court records, loan
+    contracts, and firm registries. My papers take those pieces one at a time —
+    the local politics of implementation, the technology of enforcement, the
+    pricing of credit, and the extension of failure protection to individuals.
+  </p>
+
+  {
+    groups.map((group) => (
+      <section>
+        <h2>{group.name}</h2>
+        <p>{group.blurb}</p>
+        {group.items.map((paper) => (
+          <PaperItem paper={paper} showHook />
+        ))}
+      </section>
+    ))
+  }
+
+</Base>

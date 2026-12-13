@@ -1,0 +1,172 @@
+---
+import fs from "node:fs";
+import Base from "../../layouts/Base.astro";
+import { authorLine, statusLabel, papers, type Paper } from "../../data/papers";
+import { SITE } from "../../data/site";
+
+export function getStaticPaths() {
+  return papers.map((paper) => ({
+    params: { slug: paper.slug },
+    props: { paper },
+  }));
+}
+
+const { paper } = Astro.props as { paper: Paper };
+
+const statusText =
+  paper.status === "published"
+    ? [paper.venue, paper.volume, paper.pages].filter(Boolean).join(", ") +
+      ` (${paper.year})`
+    : paper.status === "rr"
+      ? `${paper.venue ?? "Working paper"} — revise and resubmit`
+      : paper.venue
+        ? `${paper.venue}, ${paper.year}`
+        : paper.year;
+
+const doiHref = paper.doi ? `https://doi.org/${paper.doi}` : undefined;
+const ssrnHref = paper.ssrn
+  ? `https://papers.ssrn.com/sol3/papers.cfm?abstract_id=${paper.ssrn}`
+  : undefined;
+
+const pdfSize =
+  paper.pdf && fs.existsSync(`public${paper.pdf}`)
+    ? (fs.statSync(`public${paper.pdf}`).size / 1048576).toFixed(1)
+    : null;
+
+const metaDescription = `${paper.title}. ${authorLine(paper, "en")}. ${statusText}. ${
+  paper.abstract.slice(0, 110).replace(/\s+\S*$/, "")
+}…`;
+
+const articleLd = {
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  headline: paper.title,
+  name: paper.title,
+  author: paper.bylineEn
+    ? [{ "@type": "Person", name: paper.bylineEn }]
+    : paper.authors.map((a) => ({ "@type": "Person", name: a })),
+  datePublished: paper.year,
+  abstract: paper.abstract,
+  url: new URL(`/research/${paper.slug}/`, SITE.url).toString(),
+  ...(paper.venue
+    ? { isPartOf: { "@type": "Periodical", name: paper.venue } }
+    : {}),
+  ...(paper.doi ? { identifier: `https://doi.org/${paper.doi}` } : {}),
+  ...(paper.keywords ? { keywords: paper.keywords.join(", ") } : {}),
+  ...(paper.doi ? { sameAs: [`https://doi.org/${paper.doi}`] } : {}),
+};
+---
+
+<Base
+  title={`${paper.title} — Michael Beichen Huang`}
+  description={metaDescription}
+  path={`/research/${paper.slug}/`}
+  jsonLd={articleLd}
+>
+  <article class="paper-page">
+    <a class="backlink" href="/research/">← Research</a>
+
+    <h1>
+      {paper.title}
+      {paper.titleEn && <span class="sub">{paper.titleEn}</span>}
+    </h1>
+
+    <p class="byline">
+      {paper.bylineEn
+        ? paper.bylineEn
+        : paper.authors.map((a, i) => (
+            <>{i > 0 && ", "}{a === "Michael Beichen Huang" || a === "黄北辰" ? <strong>{a}</strong> : a}</>
+          ))}
+    </p>
+    {paper.note && <p class="paper-note">{paper.note}</p>}
+
+    <p class="venue-line">
+      {paper.status !== "published" && (
+        <span class="tag quiet">
+          {statusLabel(paper, "en")}
+        </span>
+      )}
+      <span class="venue" style="font-style:italic">{statusText}</span>
+    </p>
+
+    <p class="paper-lede">{paper.hook}</p>
+
+    <p class="links-row">
+      {doiHref && <a href={doiHref} rel="noopener">Publisher (DOI)</a>}
+      {ssrnHref && <a href={ssrnHref} rel="noopener">SSRN</a>}
+      {paper.pdf && (
+        <a class="pdf-link" href={paper.pdf} target="_blank" rel="noopener">
+          {paper.pdfLabel ?? "Download PDF"}{pdfSize ? ` (${pdfSize} MB)` : ""}
+        </a>
+      )}
+      {!paper.pdf && (
+        <a href={`mailto:${SITE.email}?subject=${encodeURIComponent(paper.title)}`}>
+          Request draft
+        </a>
+      )}
+      <a href="#cite">BibTeX</a>
+    </p>
+
+    {paper.abstract && (
+      <>
+        <h2>Abstract</h2>
+        <div class="abstract">
+          <p>{paper.abstract}</p>
+        </div>
+      </>
+    )}
+
+    {
+      (paper.keywords?.length || paper.jel?.length) && (
+        <dl class="meta" style="margin-top:1.6rem">
+          {paper.keywords?.length ? (
+            <>
+              <dt>Keywords</dt>
+              <dd>{paper.keywords.join("; ")}</dd>
+            </>
+          ) : null}
+          {paper.jel?.length ? (
+            <>
+              <dt>JEL</dt>
+              <dd>{paper.jel.join(", ")}</dd>
+            </>
+          ) : null}
+        </dl>
+      )
+    }
+
+    <h2>Details</h2>
+    <dl class="meta">
+      {
+        paper.venue && (
+          <>
+            <dt>Outlet</dt>
+            <dd>{paper.status === "published" ? paper.venue : paper.venue}</dd>
+          </>
+        )
+      }
+      <dt>Year</dt>
+      <dd>{paper.year}</dd>
+      {paper.volume && (<><dt>Volume</dt><dd>{paper.volume}</dd></>)}
+      {paper.pages && (<><dt>Pages</dt><dd>{paper.pages}</dd></>)}
+      {paper.doi && (<><dt>DOI</dt><dd><a href={doiHref}>{paper.doi}</a></dd></>)}
+      {paper.ssrn && (<><dt>SSRN</dt><dd><a href={ssrnHref}>{paper.ssrn}</a></dd></>)}
+    </dl>
+
+    {
+      paper.presentations?.length ? (
+        <>
+          <h2>Presentations</h2>
+          <ul>
+            {paper.presentations.map((p) => (
+              <li>{p}</li>
+            ))}
+          </ul>
+        </>
+      ) : null
+    }
+
+    <h2 id="cite">Cite this paper</h2>
+    <pre><code>{paper.bibtex}</code></pre>
+  </article>
+</Base>

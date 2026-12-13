@@ -1,0 +1,92 @@
+---
+import "../styles/global.css";
+import { SITE, NAV } from "../data/site";
+
+type Props = {
+  title: string;
+  description: string;
+  path: string;
+  lang?: string;
+  jsonLd?: Record<string, any> | Record<string, any>[];
+};
+
+const { title, description, path, lang = "en", jsonLd } = Astro.props;
+const canonical = new URL(path, SITE.url).toString();
+const current = Astro.url.pathname;
+const isActive = (href: string) =>
+  href === "/" ? current === "/" : current.startsWith(href);
+const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="author" content={SITE.name} />
+    <meta name="robots" content="index, follow" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={lang === "zh-CN" ? "zh_CN" : "en_US"} />
+    <meta name="twitter:card" content="summary" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" hreflang="en" href={new URL("/", SITE.url)} />
+    <link rel="alternate" hreflang="zh-CN" href={new URL("/zh/", SITE.url)} />
+
+    {
+      ld.map((obj) => (
+        <script
+          type="application/ld+json"
+          set:html={JSON.stringify(obj)}
+        />
+      ))
+    }
+  </head>
+
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/">Michael Beichen Huang</a>
+        <nav class="nav" aria-label="Main">
+          {
+            NAV.map((item) => (
+              <a
+                href={item.href}
+                aria-current={isActive(item.href) ? "page" : undefined}
+              >
+                {item.label}
+              </a>
+            ))
+          }
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <div class="wrap">
+        <slot />
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div>
+          {SITE.affiliationZh}<br />
+          <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        </div>
+        <div>
+          Last updated {SITE.lastUpdated}<br />
+          © {new Date().getFullYear()} {SITE.name}
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,60 @@
+---
+import Base from "../../layouts/Base.astro";
+import PaperItem from "../../components/PaperItem.astro";
+import { SITE } from "../../data/site";
+import { papers } from "../../data/papers";
+
+const published = papers.filter((p) => p.status === "published");
+const working = papers.filter((p) => p.status !== "published");
+---
+
+<Base
+  title="黄北辰 — 中国破产制度的转型、司法效率与公司金融"
+  description="黄北辰，上海财经大学财税投资学院助理研究员，研究中国破产制度从纸面法律到实际处理失败的制度转型，以及这场转型对信贷配置与创业活动的影响。"
+  path="/zh/"
+  lang="zh-CN"
+>
+  <section class="hero">
+    <h1>黄北辰</h1>
+    <p class="role">
+      <span>上海财经大学财税投资学院 · 助理研究员</span>
+      <span>Michael Beichen Huang</span>
+    </p>
+
+    <p>
+      中国2007年开始施行《企业破产法》。此后近十年，全国法院受理的企业破产案件数量一直处在较低水平；2016年前后出现明显转折，案件数量快速上升。
+    </p>
+
+    <p>
+      2016年之后，法条本身没有改动，变化发生在法条周围：专门的破产审判庭陆续设立，网络司法拍卖推开，中央层面持续释放推动破产制度建设的政策信号。我的研究跟着这个转折走——一套处理企业失败的制度如何建立并运转起来，它的运转方式又如何改写两件企业最在意的事：怎么借钱，以及敢不敢开一家新公司。
+    </p>
+
+    <p>
+      下面几篇把这个转折拆成几个机制来看：谁在推动制度落地，拍卖场搬到网上之后发生了什么，审理加快对一位在一年期和十年期贷款之间犹豫的银行值多少钱，以及为失败的创业者提供保护能不能催出更多创业者。
+    </p>
+
+    <p class="quicklinks">
+      <a href={`mailto:${SITE.email}`}>邮箱</a>
+      <span class="sep">·</span>
+      <a href="/cv/">简历</a>
+      <span class="sep">·</span>
+      <a href="/">English</a>
+    </p>
+  </section>
+
+  <h2>研究方向</h2>
+  <p>破产制度与司法效率；个人破产与债务重组；法律与金融；公共财政。</p>
+
+  <h2>期刊论文</h2>
+  {published.map((paper) => <PaperItem paper={paper} showHook lang="zh" />)}
+
+  <h2>工作论文与在研工作</h2>
+  {working.map((paper) => <PaperItem paper={paper} showHook lang="zh" />)}
+
+  <h2>教学</h2>
+  <p>公共经济理论（博士研究生）；法律与制度经济学（博士研究生）；财政学（本科生）。</p>
+
+  <p class="rule-top small">
+    完整发表清单另见 <a href="/publications/">Publications</a> 页面，英文主页在 <a href="/">此处</a>。
+  </p>
+</Base>

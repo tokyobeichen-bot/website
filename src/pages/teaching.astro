@@ -1,0 +1,51 @@
+---
+import Base from "../layouts/Base.astro";
+import { SITE } from "../data/site";
+
+const courses = [
+  {
+    name: "公共经济理论",
+    nameEn: "Public Economics Theory",
+    level: "Doctoral course",
+  },
+  {
+    name: "法律与制度经济学",
+    nameEn: "Law and Institutional Economics",
+    level: "Doctoral course",
+  },
+  {
+    name: "财政学",
+    nameEn: "Public Finance",
+    level: "Undergraduate course",
+  },
+];
+---
+
+<Base
+  title="Teaching — Michael Beichen Huang"
+  description="Courses taught by Michael Beichen Huang at Shanghai University of Finance and Economics: public economics theory, law and institutional economics, and public finance."
+  path="/teaching/"
+>
+  <h1>Teaching</h1>
+
+  <h2>Shanghai University of Finance and Economics</h2>
+  <p class="small" style="margin-top:-0.6rem">College of Public Finance and Investment</p>
+
+  {
+    courses.map((c) => (
+      <div class="paper">
+        <h3 class="paper-title">
+          {c.name} <span style="font-weight:400">({c.nameEn})</span>
+        </h3>
+        <p class="paper-meta">
+          <span class="venue">{c.level}</span>
+        </p>
+      </div>
+    ))
+  }
+
+  <p class="rule-top small">
+    Course materials and reading lists are available on request:
+    <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+  </p>
+</Base>

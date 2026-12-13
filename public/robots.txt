@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://michaelbeichenhuang.pages.dev/sitemap.xml

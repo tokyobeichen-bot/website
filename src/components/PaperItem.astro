@@ -1,0 +1,52 @@
+---
+import { authorLine, statusLabel, type Paper } from "../data/papers";
+
+type Props = {
+  paper: Paper;
+  showStatus?: boolean;
+  showHook?: boolean;
+  lang?: "en" | "zh";
+};
+const { paper, showStatus = true, showHook = false, lang = "en" } = Astro.props;
+
+const hookText = lang === "zh" ? paper.hookZh : paper.hook;
+const byline = lang === "zh" ? paper.bylineZh : paper.bylineEn;
+const selfNames = ["Michael Beichen Huang", "黄北辰"];
+
+const venueText = () => {
+  if (paper.status === "published") {
+    const bits = [paper.venue, paper.volume && `${paper.volume}`, paper.pages]
+      .filter(Boolean)
+      .join(", ");
+    return `${bits} (${paper.year})`;
+  }
+  if (paper.status === "rr") return `${paper.venue ?? ""} (R&R)`;
+  return paper.venue ? `${paper.venue}, ${paper.year}` : paper.year;
+};
+---
+
+<div class="paper">
+  <h3 class="paper-title">
+    <a href={`/research/${paper.slug}/`}>{paper.title}</a>
+  </h3>
+  <p class="paper-meta">
+    {
+      byline
+        ? byline
+        : paper.authors.map((a, i) => (
+            <>
+              {i > 0 && ", "}
+              {selfNames.includes(a) ? <strong>{a}</strong> : a}
+            </>
+          ))
+    }
+  </p>
+  {paper.note && <p class="paper-meta paper-note">{paper.note}</p>}
+  <p class="paper-meta">
+    {showStatus && paper.status !== "published" && (
+      <span class="tag quiet">{statusLabel(paper, lang)}</span>
+    )}
+    <span class="venue">{venueText()}</span>
+  </p>
+  {showHook && hookText && <p class="paper-hook">{hookText}</p>}
+</div>
