@@ -1,0 +1,1124 @@
+---
+import Base from "../../layouts/Base.astro";
+import { SITE } from "../../data/site";
+
+const pageUrl = new URL("/bankruptcy-mm/", SITE.url).toString();
+const pdfUrl = new URL("/papers/bankruptcy-background-literature-questions.pdf", SITE.url).toString();
+const imageUrl = new URL("/images/mm-bankruptcy-illustration.jpg", SITE.url).toString();
+const citationText = `黄北辰. 破产制度的 MM 定理[EB/OL]. (2024-04-11)[2026-12-14]. ${pageUrl}`;
+const apaText = `Huang, B. (2024, April 11). 破产制度的 MM 定理 [组会分享与研究笔记]. ${pageUrl}`;
+const bibtex = `@misc{huang2024bankruptcyMM,
+  author       = {Huang, Beichen},
+  title        = {破产制度的 {MM} 定理},
+  year         = {2024},
+  howpublished = {\\url{${pageUrl}}},
+  note         = {组会分享，2024 年 4 月 11 日；网页整理于 2026 年 12 月 14 日},
+  urldate      = {2026-12-14}
+}`;
+
+const pageLd = {
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  headline: "破产制度的 MM 定理",
+  alternativeHeadline: "A Modigliani–Miller Benchmark for Bankruptcy Institutions",
+  author: {
+    "@type": "Person",
+    name: "黄北辰",
+    alternateName: "Michael Beichen Huang",
+    url: SITE.url,
+  },
+  datePublished: "2024-04-11",
+  dateModified: "2026-12-14",
+  inLanguage: "zh-CN",
+  url: pageUrl,
+  image: imageUrl,
+  abstract: "以完全市场与对称信息下的效率无关命题为基准，讨论信贷配给、股东与债权人冲突、企业家保险、次生扭曲和集体行动问题如何塑造最优破产制度。",
+  isBasedOn: pdfUrl,
+};
+---
+
+<Base
+  title="破产制度的 MM 定理 — 黄北辰"
+  description="黄北辰关于破产制度效率的研究笔记：以 MM 定理为基准，分析信贷配给、代理冲突、风险分担与集体行动问题。页面附 GB/T 7714、APA 和 BibTeX 引用格式。"
+  path="/bankruptcy-mm/"
+  lang="zh-CN"
+  jsonLd={pageLd}
+>
+  <Fragment slot="head">
+    <meta name="citation_title" content="破产制度的 MM 定理" />
+    <meta name="citation_author" content="黄北辰" />
+    <meta name="citation_publication_date" content="2024-04-11" />
+    <meta name="citation_online_date" content="2026-12-14" />
+    <meta name="citation_pdf_url" content={pdfUrl} />
+    <meta name="citation_abstract" content={pageLd.abstract} />
+  </Fragment>
+
+  <div class="mm-page">
+    <header class="mm-hero">
+      <div class="mm-hero-main">
+        <p class="mm-eyebrow">研究笔记 · 破产制度</p>
+        <h1>破产制度的<br /><span>MM 定理</span></h1>
+        <p class="mm-subtitle">一个分析破产制度效率的基准框架</p>
+        <p class="mm-lede">
+          如果市场完全、信息对称，破产制度偏向债权人还是债务人，甚至是否存在，都不会影响经济效率。现实中的制度选择，从这组假设被逐一放松开始。
+        </p>
+        <div class="mm-byline">
+          <span>黄北辰</span>
+          <span>原组会分享：2024 年 4 月 11 日</span>
+          <span>网页整理：2026 年 12 月 14 日</span>
+        </div>
+        <div class="mm-actions">
+          <a class="mm-primary" href="#framework">阅读分析框架</a>
+          <a href="#cite">引用本页</a>
+          <a href="/papers/bankruptcy-background-literature-questions.pdf" target="_blank" rel="noopener">原始组会 PPT</a>
+        </div>
+      </div>
+
+      <div class="mm-hero-side">
+        <figure class="mm-hero-figure">
+          <img
+            src="/images/mm-bankruptcy-illustration.jpg"
+            alt="一架保持平衡的天平，左侧放置银行、债务合约与硬币，右侧放置企业与新芽，上方共同的齿轮象征相同的效率结果"
+            width="1400"
+            height="1021"
+            loading="eager"
+            fetchpriority="high"
+          />
+          <figcaption><span>图 1</span>　无摩擦基准中的制度无关性。不同制度配置指向相同的效率结果，图下缘的裂痕与缺片象征现实摩擦。</figcaption>
+        </figure>
+        <div class="mm-benchmark" aria-label="MM 定理的两个基准假设">
+          <p class="mm-card-label">基准世界</p>
+          <div class="mm-assumption">
+            <span class="mm-index">01</span>
+            <div><strong>完全市场</strong><p>不存在由市场不完全引致的风险分摊问题。</p></div>
+          </div>
+          <div class="mm-assumption">
+            <span class="mm-index">02</span>
+            <div><strong>对称信息</strong><p>不存在由信息不对称引致的代理问题。</p></div>
+          </div>
+          <div class="mm-result">
+            <span>效率结论</span>
+            <p>制度偏向与制度是否存在，均不改变经济效率。</p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <aside class="mm-citation-note">
+      <strong>引用提醒</strong>
+      <p>如果本页的表述、分析框架或图示用于论文、讲义与研究报告，请引用本页。文末提供 GB/T 7714、APA 和 BibTeX 格式，可直接复制。</p>
+      <a href="#cite">查看引用格式 →</a>
+    </aside>
+
+    <div class="mm-layout">
+      <aside class="mm-toc" aria-label="本页目录">
+        <p>本页内容</p>
+        <nav>
+          <a href="#definition"><span>01</span>破产制度的经济学含义</a>
+          <a href="#framework"><span>02</span>MM 定理的基准情形</a>
+          <a href="#credit"><span>03</span>信贷配给与绝对优先权</a>
+          <a href="#frictions"><span>04</span>现实摩擦与制度权衡</a>
+          <a href="#implications"><span>05</span>制度设计的一般结论</a>
+          <a href="#cite"><span>06</span>引用本页</a>
+        </nav>
+        <a class="mm-home" href="/zh/">返回中文主页</a>
+      </aside>
+
+      <article class="mm-content">
+        <section id="definition" class="mm-section">
+          <p class="mm-section-no">01 · 制度背景</p>
+          <h2>破产制度的经济学含义</h2>
+          <p>
+            破产制度是处理债务违约且实质资不抵债的法律程序。财务困境可以通过私人协商、强制执行或破产程序解决；破产程序为众多利益相关者提供一套共同的集体行动规则。
+          </p>
+          <div class="mm-routes" aria-label="财务困境的三种解决方式">
+            <div><span>私人协商</span><small>合同各方自主谈判</small></div>
+            <div><span>强制执行</span><small>个别债权人实现请求权</small></div>
+            <div><span>破产程序</span><small>集体处理债务与资产</small></div>
+          </div>
+          <div class="mm-definition-grid">
+            <div>
+              <h3>厘清债务与界定资产</h3>
+              <p>规定债权人优先顺序与资产豁免规则，为债务清理提供统一依据。</p>
+            </div>
+            <div>
+              <h3>保护集体程序与资产价值</h3>
+              <p>通过自动停止条款与资产处理规则，维持集体债务解决程序，尽可能保留资产价值。</p>
+            </div>
+            <div>
+              <h3>惩罚或豁免破产者</h3>
+              <p>考察期、择业限制、信用记录与未来收入豁免，共同决定未能全额偿债的后果。</p>
+            </div>
+            <div>
+              <h3>构成所有债务合约的底本</h3>
+              <p>利益相关者可以不主动申请破产，但私人合约不能阻止债权人或债务人申请破产。</p>
+            </div>
+          </div>
+          <p class="mm-source">由此可以理解破产制度的强制保险功能（Rothschild and Stiglitz, 1996），以及它为再协商提供可信承诺的作用（Ayotte, 2007）。</p>
+        </section>
+
+        <section id="framework" class="mm-section">
+          <p class="mm-section-no">02 · 基准命题</p>
+          <h2>MM 定理的基准情形</h2>
+          <p>
+            破产制度研究的核心问题是制度如何影响经济效率。借用 Modigliani–Miller 定理的表达方式，可以先给出一个效率无关的基准情形。
+          </p>
+          <blockquote class="mm-theorem">
+            <p>在没有不完全市场及其引致的风险分摊问题，也没有信息不对称及其引致的代理问题时，破产制度偏向债权人或债务人，甚至破产制度是否存在，均不会对经济效率造成影响。</p>
+          </blockquote>
+          <p>
+            现实世界始终存在契约不完备与信息不对称，破产制度因此在某些条件下能够改善资源配置，实现次优结果。与此同时，制度本身也会改变债务人、债权人与法官的激励，产生新的代理问题。最优制度分析需要同时考虑这两个方向的作用。
+          </p>
+        </section>
+
+        <section id="credit" class="mm-section">
+          <p class="mm-section-no">03 · 第一类扭曲</p>
+          <h2>信贷配给与绝对优先权</h2>
+          <p>
+            金融市场与商品市场不同，单纯提高利率未必使市场出清。信息不对称使贷款人无法完全依靠价格识别风险，因此产生信贷配给，即部分借款人即使愿意支付更高利率，也无法获得贷款（Stiglitz and Weiss, 1981）。
+          </p>
+          <div class="mm-logic-chain" aria-label="严格债权人保护的作用机制">
+            <span>信息不对称</span><b>→</b><span>信贷配给</span><b>→</b><span>保护债权人</span><b>→</b><span>扩大契约空间</span>
+          </div>
+          <p>
+            如果只考虑这一种扭曲，严格保护债权人可以提高债务人的可抵押性，扩大可执行的契约空间。沿着这一逻辑，最严格、最偏向债权人的破产制度就是最优制度（Jackson, 1986；Baird, 1987；Livshits et al., 2007）。许多发展中国家破产改革的实证研究，也从债权人保护与信贷可得性的关系展开。
+          </p>
+          <p>
+            这一逻辑也支持重整中的绝对优先权原则：债权人相对于股东享有绝对优先权，老债权人的权利不应被潜在新债权人稀释。即使保留重整程序，它也主要承担解决集体行动问题的功能。相关争论还包括废除破产重整（Finletter, 1933）与废除有限责任制度（Hansmann and Kraakman, 1991）。
+          </p>
+        </section>
+
+        <section id="frictions" class="mm-section">
+          <p class="mm-section-no">04 · 放松基准假设</p>
+          <h2>现实摩擦与制度权衡</h2>
+          <p>
+            一旦把资本结构、风险分担、策略行为和谈判成本纳入分析，单纯强化债权人保护就不再必然提高效率。以下几类摩擦分别给出制度发挥作用的渠道。
+          </p>
+
+          <section class="mm-friction" id="capital-structure">
+            <div class="mm-friction-heading"><span>4.1</span><h3>资本结构与股东—债权人冲突</h3></div>
+            <p>
+              破产程序的利益相关方中，债权人的请求权通常占主要部分，但股东与经理人掌握更多信息，并能影响破产前的公司投资。由此产生三种效率损失。
+            </p>
+            <div class="mm-mechanism-list">
+              <div><strong>债务悬置 · 投资不足</strong><p>净现值为正的项目需要股东付出成本，但高负债使项目成功后的大部分收益归债权人。股东可能拒绝实施项目（Myers, 1977）。</p></div>
+              <div><strong>风险转移 · 过度投资</strong><p>有限责任使股东能够将下行风险转移给债权人，从而选择高风险但期望收益为负的项目（Jensen and Meckling, 1976）。</p></div>
+              <div><strong>延迟破产 · 错失处置时机</strong><p>经理人可能为了翻盘或保住职位而掩盖坏消息，延迟申请破产，错失最佳清算或重组时机。</p></div>
+            </div>
+            <p class="mm-takeaway"><strong>制度含义</strong>　让渡一定的信息租金给股东或经理人，可能提高总产出。完全照顾债权人的制度并不必然最优，违反绝对优先权有时能够改善效率（Favara et al., 2017）。</p>
+          </section>
+
+          <section class="mm-friction" id="insurance">
+            <div class="mm-friction-heading"><span>4.2</span><h3>企业家保险市场不完全</h3></div>
+            <p>
+              高管责任险、对冲宏观经济下降的保险，以及适用于创新技术的保险都不完全（Auclert and Mitman, 2023；Acharya and Subramanian, 2009）。创业的正外部性也难以通过私人合约完全内化。
+            </p>
+            <div class="mm-balance">
+              <div><span>保险价值</span><p>强制性的个人破产制度为风险厌恶的企业家提供保障，鼓励承担创业风险。</p></div>
+              <div><span>信贷成本</span><p>债务人保护又可能推高利率并加剧信贷配给，减少创业，尤其影响资源较少的创业者。</p></div>
+            </div>
+            <p class="mm-takeaway"><strong>制度含义</strong>　最优个人破产法取决于保险价值与信贷可得性的权衡。如果抵押信贷市场足够发达，信贷配给得到缓解，较为宽松的个人破产法可能更优（Ronado and Mankrant, 2016）。</p>
+          </section>
+
+          <section class="mm-friction" id="secondary">
+            <div class="mm-friction-heading"><span>4.3</span><h3>偷懒、伪装与战略性破产</h3></div>
+            <p>
+              对债务人的保护会产生次生扭曲。企业家可能降低努力程度（Ayotte, 2007）；无效率企业可能伪装成有效率企业以获取重整；具有现金流的企业也可能策略性申请破产以削减债务（White, 1994）。
+            </p>
+            <p>
+              最优重整制度因此还取决于纠正次生扭曲的制度质量，例如法官识别企业质量与处理案件的能力（Ayotte and Yun, 2009）。Bebchuk（1988）以及 Aghion、Hart and Moore（1992）分别从机制设计角度讨论最优企业破产制度。
+            </p>
+          </section>
+
+          <section class="mm-friction" id="collective-action">
+            <div class="mm-friction-heading"><span>4.4</span><h3>私人协商中的敲竹杠与集体行动</h3></div>
+            <p>
+              私人谈判本可通过资源重新配置避免投资不足，但债权人众多时，交易成本可能超过配置改进的收益（Gertner and Scharfstein, 1991）。由银行债权人收购其他债务可以降低谈判成本，但部分债券持有人仍可能拒绝按市场价格出售债券，形成敲竹杠问题。
+            </p>
+            <p>
+              破产重整程序能够组织债权人谈判，法官也可以通过强制裁决克服僵局（Giammarino and Nosal, 1994；Bernhardt and Nosal, 2004）。这一制度安排又可能引出法官过度重整倾向（Gennaioli and Rossi, 2012）与债务人策略性破产。
+            </p>
+          </section>
+        </section>
+
+        <section id="implications" class="mm-section">
+          <p class="mm-section-no">05 · 分析结论</p>
+          <h2>制度设计的一般结论</h2>
+          <p>
+            最优破产制度需要同时处理融资、投资、风险分担与集体行动，也要控制规则引致的策略行为。相同的制度安排，在不同信息环境与司法能力下可能产生不同结果。
+          </p>
+          <div class="mm-table-wrap">
+            <table>
+              <thead><tr><th>制度目标</th><th>可能的效率收益</th><th>需要权衡的成本</th></tr></thead>
+              <tbody>
+                <tr><td>强化债权人保护</td><td>扩大契约空间，缓解信贷配给</td><td>投资不足、风险转移与延迟破产</td></tr>
+                <tr><td>提供债务人豁免</td><td>分担创业风险，保留未来经营机会</td><td>利率上升、信贷收缩与策略性破产</td></tr>
+                <tr><td>组织集体重整</td><td>降低谈判成本，克服敲竹杠</td><td>无效率重整与司法判断偏差</td></tr>
+                <tr><td>偏离绝对优先权</td><td>提供信息租金，改善投资激励</td><td>削弱旧债权人请求权与融资基础</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            理论研究需要明确制度发挥作用所依赖的具体摩擦，实证研究则需要识别各项效应在特定制度与执行环境中的相对大小。对最优破产制度的判断，始终来自这些效应之间的权衡。
+          </p>
+        </section>
+
+        <section id="cite" class="mm-section mm-cite">
+          <p class="mm-section-no">06 · 引用信息</p>
+          <h2>引用本页</h2>
+          <p>
+            如果本页的表述、分析框架或图示对您的写作有贡献，请标明作者与网页地址。以下访问日期为 2026 年 12 月 14 日，实际引用时可改为您的访问日期。
+          </p>
+          <div class="mm-citation-block">
+            <div class="mm-citation-head"><h3>GB/T 7714</h3><button type="button" data-copy-target="citation-gbt">复制引用</button></div>
+            <p id="citation-gbt">{citationText}</p>
+          </div>
+          <div class="mm-citation-block">
+            <div class="mm-citation-head"><h3>APA 7</h3><button type="button" data-copy-target="citation-apa">复制引用</button></div>
+            <p id="citation-apa">{apaText}</p>
+          </div>
+          <div class="mm-citation-block">
+            <div class="mm-citation-head"><h3>BibTeX</h3><button type="button" data-copy-target="citation-bibtex">复制 BibTeX</button></div>
+            <pre><code id="citation-bibtex">{bibtex}</code></pre>
+          </div>
+          <dl class="mm-cite-meta">
+            <div><dt>作者</dt><dd>黄北辰（Michael Beichen Huang）</dd></div>
+            <div><dt>原始材料</dt><dd>《破产制度的背景、文献和问题》组会分享，第 1—11 页</dd></div>
+            <div><dt>稳定网址</dt><dd><a href={pageUrl}>{pageUrl}</a></dd></div>
+          </dl>
+        </section>
+
+        <p class="mm-colophon">
+          本页依据 2024 年 4 月 11 日组会 PPT 整理，保留文献综述之前的制度背景与问题意识。正文仅调整网页表达，不展开原 PPT 第 12 页之后的文献综述。
+        </p>
+      </article>
+    </div>
+  </div>
+</Base>
+
+<script>
+  const copyButtons = document.querySelectorAll<HTMLButtonElement>("[data-copy-target]");
+
+  async function copyText(text: string) {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return;
+    }
+    const textarea = document.createElement("textarea");
+    textarea.value = text;
+    textarea.style.position = "fixed";
+    textarea.style.opacity = "0";
+    document.body.appendChild(textarea);
+    textarea.select();
+    document.execCommand("copy");
+    textarea.remove();
+  }
+
+  copyButtons.forEach((button) => {
+    button.addEventListener("click", async () => {
+      const targetId = button.dataset.copyTarget;
+      const target = targetId ? document.getElementById(targetId) : null;
+      const text = target?.textContent?.trim();
+      if (!text) return;
+      const original = button.textContent || "复制";
+      try {
+        await copyText(text);
+        button.textContent = "已复制";
+      } catch {
+        button.textContent = "请手动复制";
+      }
+      window.setTimeout(() => { button.textContent = original; }, 1800);
+    });
+  });
+</script>
+
+<style>
+  :global(body:has(.mm-page)) {
+    --measure: 74rem;
+  }
+
+  .mm-page {
+    --mm-ink: #202421;
+    --mm-green: #234f43;
+    --mm-green-soft: #e7eee9;
+    --mm-gold: #a06b24;
+    --mm-line: #dcded6;
+    --mm-muted: #6b706b;
+    color: var(--mm-ink);
+  }
+
+  .mm-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(20rem, 0.85fr);
+    gap: 4.5rem;
+    align-items: center;
+    padding: 2rem 0 3.5rem;
+    border-top: 3px solid var(--mm-green);
+    border-bottom: 1px solid var(--mm-line);
+  }
+
+  .mm-eyebrow,
+  .mm-section-no,
+  .mm-card-label {
+    margin: 0 0 1.1rem;
+    color: var(--mm-green);
+    font-size: 0.72rem;
+    font-weight: 650;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .mm-hero h1 {
+    margin: 0;
+    color: var(--mm-ink);
+    font-family: var(--serif);
+    font-size: clamp(3.2rem, 6vw, 5.8rem);
+    line-height: 1.02;
+    letter-spacing: -0.055em;
+  }
+
+  .mm-hero h1 span {
+    color: var(--mm-green);
+    font-style: italic;
+  }
+
+  .mm-subtitle {
+    margin: 1.4rem 0 0;
+    color: var(--mm-muted);
+    font-family: var(--serif);
+    font-size: 1.18rem;
+    letter-spacing: 0.04em;
+  }
+
+  .mm-lede {
+    max-width: 38rem;
+    margin: 1.8rem 0 0;
+    color: #414640;
+    font-family: var(--serif);
+    font-size: 1.06rem;
+    line-height: 1.9;
+  }
+
+  .mm-byline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.1rem;
+    margin-top: 1.6rem;
+    color: var(--mm-muted);
+    font-size: 0.78rem;
+  }
+
+  .mm-byline span:first-child {
+    color: var(--mm-ink);
+    font-weight: 650;
+  }
+
+  .mm-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.35rem;
+    align-items: center;
+    margin-top: 2rem;
+    font-size: 0.84rem;
+  }
+
+  .mm-actions a {
+    color: var(--mm-green);
+    border-bottom-color: rgba(35, 79, 67, 0.35);
+  }
+
+  .mm-actions .mm-primary {
+    padding: 0.52rem 0.9rem;
+    color: #fff;
+    background: var(--mm-green);
+    border: 1px solid var(--mm-green);
+    border-radius: 2px;
+  }
+
+  .mm-actions .mm-primary:hover {
+    background: #183c32;
+  }
+
+  .mm-hero-side {
+    min-width: 0;
+  }
+
+  .mm-hero-figure {
+    margin: 0 0 1.35rem;
+  }
+
+  .mm-hero-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1400 / 1021;
+    object-fit: cover;
+    background: #f4ecdc;
+    border: 1px solid #ded5c3;
+    box-shadow: 8px 8px 0 #ece7dc;
+  }
+
+  .mm-hero-figure figcaption {
+    margin-top: 0.85rem;
+    color: var(--mm-muted);
+    font-size: 0.72rem;
+    line-height: 1.7;
+  }
+
+  .mm-hero-figure figcaption span {
+    color: var(--mm-gold);
+    font-family: var(--serif);
+    font-style: italic;
+  }
+
+  .mm-benchmark {
+    padding: 1.35rem 1.5rem;
+    background: #f0f2ed;
+    border: 1px solid var(--mm-line);
+    box-shadow: 12px 12px 0 #e8e9e2;
+  }
+
+  .mm-benchmark .mm-card-label {
+    margin-bottom: 0.55rem;
+  }
+
+  .mm-assumption {
+    display: grid;
+    grid-template-columns: 2.1rem 1fr;
+    gap: 0.8rem;
+    padding: 0.78rem 0;
+    border-top: 1px solid #d4d9d1;
+  }
+
+  .mm-index {
+    color: var(--mm-gold);
+    font-family: var(--serif);
+    font-size: 0.9rem;
+    font-style: italic;
+  }
+
+  .mm-assumption strong {
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    font-weight: 500;
+  }
+
+  .mm-assumption p {
+    margin: 0.35rem 0 0;
+    color: var(--mm-muted);
+    font-size: 0.82rem;
+    line-height: 1.7;
+  }
+
+  .mm-result {
+    margin-top: 0.6rem;
+    padding: 1.15rem 1.2rem;
+    color: #f7f7f2;
+    background: var(--mm-green);
+  }
+
+  .mm-result span {
+    color: #bfd0c8;
+    font-size: 0.67rem;
+    letter-spacing: 0.14em;
+  }
+
+  .mm-result p {
+    margin: 0.35rem 0 0;
+    font-family: var(--serif);
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  .mm-citation-note {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 1.2rem;
+    align-items: center;
+    margin-top: 1.5rem;
+    padding: 0.85rem 1rem;
+    background: #f6f1e7;
+    border-left: 3px solid var(--mm-gold);
+    font-size: 0.78rem;
+  }
+
+  .mm-citation-note strong {
+    color: #75501d;
+  }
+
+  .mm-citation-note p {
+    margin: 0;
+    color: #665e50;
+    line-height: 1.65;
+  }
+
+  .mm-citation-note a {
+    color: #75501d;
+    white-space: nowrap;
+  }
+
+  .mm-layout {
+    display: grid;
+    grid-template-columns: 13.5rem minmax(0, 1fr);
+    gap: 4.5rem;
+    margin-top: 4rem;
+  }
+
+  .mm-toc {
+    align-self: start;
+    position: sticky;
+    top: 2rem;
+    padding-top: 0.3rem;
+  }
+
+  .mm-toc > p {
+    margin: 0 0 0.85rem;
+    color: var(--mm-muted);
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+  }
+
+  .mm-toc nav {
+    border-top: 1px solid var(--mm-line);
+  }
+
+  .mm-toc nav a {
+    display: grid;
+    grid-template-columns: 1.6rem 1fr;
+    gap: 0.35rem;
+    padding: 0.65rem 0;
+    color: #555b55;
+    border: 0;
+    border-bottom: 1px solid var(--mm-line);
+    font-size: 0.76rem;
+    line-height: 1.45;
+  }
+
+  .mm-toc nav a span {
+    color: #9a9e96;
+    font-family: var(--serif);
+    font-style: italic;
+  }
+
+  .mm-toc nav a:hover {
+    color: var(--mm-green);
+  }
+
+  .mm-home {
+    display: inline-block;
+    margin-top: 1.2rem;
+    color: var(--mm-muted);
+    border: 0;
+    font-size: 0.74rem;
+  }
+
+  .mm-content {
+    max-width: 49rem;
+  }
+
+  .mm-section {
+    margin-bottom: 5rem;
+    scroll-margin-top: 2rem;
+  }
+
+  .mm-section-no {
+    margin-bottom: 0.65rem;
+  }
+
+  .mm-content h2 {
+    margin: 0 0 1.7rem;
+    padding: 0 0 1rem;
+    color: var(--mm-ink);
+    border-bottom: 1px solid var(--mm-line);
+    font-size: 1.85rem;
+    line-height: 1.35;
+  }
+
+  .mm-content > section > p {
+    color: #3e433e;
+    line-height: 1.95;
+  }
+
+  .mm-routes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    margin: 2rem 0;
+    border: 1px solid var(--mm-line);
+  }
+
+  .mm-routes div {
+    padding: 1.1rem 1rem;
+    text-align: center;
+    background: #f5f5f0;
+  }
+
+  .mm-routes div + div {
+    border-left: 1px solid var(--mm-line);
+  }
+
+  .mm-routes span,
+  .mm-routes small {
+    display: block;
+  }
+
+  .mm-routes span {
+    color: var(--mm-green);
+    font-family: var(--serif);
+    font-size: 1rem;
+  }
+
+  .mm-routes small {
+    margin-top: 0.35rem;
+    color: var(--mm-muted);
+    font-size: 0.7rem;
+  }
+
+  .mm-definition-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem 2rem;
+    margin: 2rem 0;
+  }
+
+  .mm-definition-grid > div {
+    padding-top: 0.9rem;
+    border-top: 2px solid #b8c7bf;
+  }
+
+  .mm-definition-grid h3 {
+    margin: 0;
+    color: var(--mm-ink);
+    font-size: 0.98rem;
+    font-weight: 600;
+  }
+
+  .mm-definition-grid p {
+    margin: 0.55rem 0 0;
+    color: #555b55;
+    font-size: 0.85rem;
+    line-height: 1.8;
+  }
+
+  .mm-source {
+    color: var(--mm-muted) !important;
+    font-size: 0.78rem;
+  }
+
+  .mm-theorem {
+    position: relative;
+    margin: 2.2rem 0;
+    padding: 2rem 2.2rem 2rem 3rem;
+    color: #f4f5ef;
+    background: var(--mm-green);
+  }
+
+  .mm-theorem::before {
+    content: "MM";
+    position: absolute;
+    top: 0.7rem;
+    right: 1rem;
+    color: rgba(255, 255, 255, 0.08);
+    font-family: var(--serif);
+    font-size: 5rem;
+    font-style: italic;
+    line-height: 1;
+  }
+
+  .mm-theorem p {
+    position: relative;
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 1.13rem;
+    line-height: 2;
+  }
+
+  .mm-logic-chain {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    align-items: center;
+    justify-content: center;
+    margin: 2rem 0;
+    padding: 1.1rem;
+    background: var(--mm-green-soft);
+    color: var(--mm-green);
+    font-size: 0.79rem;
+  }
+
+  .mm-logic-chain span {
+    padding: 0.35rem 0.55rem;
+    background: rgba(255, 255, 255, 0.65);
+  }
+
+  .mm-logic-chain b {
+    color: #8b9c93;
+    font-weight: 400;
+  }
+
+  .mm-friction {
+    margin-top: 3.2rem;
+    scroll-margin-top: 2rem;
+  }
+
+  .mm-friction-heading {
+    display: flex;
+    gap: 0.85rem;
+    align-items: baseline;
+    padding-bottom: 0.7rem;
+    border-bottom: 1px solid var(--mm-line);
+  }
+
+  .mm-friction-heading span {
+    color: var(--mm-gold);
+    font-family: var(--serif);
+    font-size: 0.9rem;
+    font-style: italic;
+  }
+
+  .mm-friction-heading h3 {
+    margin: 0;
+    color: var(--mm-ink);
+    font-size: 1.22rem;
+  }
+
+  .mm-friction > p {
+    margin-top: 1.1rem;
+    color: #454a45;
+    font-size: 0.92rem;
+    line-height: 1.9;
+  }
+
+  .mm-mechanism-list {
+    display: grid;
+    gap: 0.8rem;
+    margin: 1.5rem 0;
+  }
+
+  .mm-mechanism-list > div {
+    display: grid;
+    grid-template-columns: 10.5rem 1fr;
+    gap: 1.1rem;
+    padding: 1rem 1.1rem;
+    background: #f4f4ef;
+    border-left: 2px solid #bcc9c1;
+  }
+
+  .mm-mechanism-list strong {
+    color: var(--mm-green);
+    font-size: 0.83rem;
+  }
+
+  .mm-mechanism-list p {
+    margin: 0;
+    color: #555a54;
+    font-size: 0.8rem;
+    line-height: 1.75;
+  }
+
+  .mm-takeaway {
+    padding: 1rem 1.2rem;
+    background: #f6f1e7;
+    border-left: 2px solid var(--mm-gold);
+    font-size: 0.85rem !important;
+  }
+
+  .mm-takeaway strong {
+    color: #75501d;
+  }
+
+  .mm-balance {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+
+  .mm-balance > div {
+    padding: 1.15rem;
+    border: 1px solid var(--mm-line);
+  }
+
+  .mm-balance span {
+    color: var(--mm-green);
+    font-family: var(--serif);
+    font-size: 1rem;
+  }
+
+  .mm-balance p {
+    margin: 0.45rem 0 0;
+    color: #555b55;
+    font-size: 0.8rem;
+    line-height: 1.75;
+  }
+
+  .mm-table-wrap {
+    margin: 2rem 0;
+    overflow-x: auto;
+  }
+
+  .mm-content table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.79rem;
+    line-height: 1.7;
+  }
+
+  .mm-content th,
+  .mm-content td {
+    padding: 0.85rem 0.8rem;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--mm-line);
+  }
+
+  .mm-content th {
+    color: var(--mm-green);
+    background: var(--mm-green-soft);
+    font-weight: 600;
+  }
+
+  .mm-content td:first-child {
+    color: var(--mm-ink);
+    font-weight: 600;
+  }
+
+  .mm-cite {
+    padding: 2rem;
+    background: #f1f2ec;
+    border: 1px solid var(--mm-line);
+  }
+
+  .mm-citation-block {
+    margin-top: 1.2rem;
+    background: #fff;
+    border: 1px solid var(--mm-line);
+  }
+
+  .mm-citation-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.65rem 0.9rem;
+    border-bottom: 1px solid var(--mm-line);
+  }
+
+  .mm-citation-head h3 {
+    margin: 0;
+    color: var(--mm-green);
+    font-family: var(--sans);
+    font-size: 0.76rem;
+    font-weight: 650;
+  }
+
+  .mm-citation-head button {
+    padding: 0.28rem 0.55rem;
+    color: var(--mm-green);
+    background: transparent;
+    border: 1px solid #b9c6bf;
+    border-radius: 2px;
+    font: inherit;
+    font-size: 0.7rem;
+    cursor: pointer;
+  }
+
+  .mm-citation-head button:hover,
+  .mm-citation-head button:focus-visible {
+    color: #fff;
+    background: var(--mm-green);
+    outline: none;
+  }
+
+  .mm-citation-block > p {
+    margin: 0;
+    padding: 1rem;
+    color: #3e433e;
+    font-size: 0.85rem;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+  }
+
+  .mm-citation-block pre {
+    margin: 0;
+    background: #fff;
+    border: 0;
+    font-size: 0.72rem;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .mm-cite-meta {
+    margin: 1.5rem 0 0;
+    font-size: 0.75rem;
+  }
+
+  .mm-cite-meta > div {
+    display: grid;
+    grid-template-columns: 5rem 1fr;
+    gap: 0.8rem;
+    padding: 0.4rem 0;
+  }
+
+  .mm-cite-meta dt {
+    color: var(--mm-muted);
+  }
+
+  .mm-cite-meta dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .mm-colophon {
+    padding-top: 1.2rem;
+    color: var(--mm-muted);
+    border-top: 1px solid var(--mm-line);
+    font-size: 0.75rem;
+    line-height: 1.8;
+  }
+
+  @media (max-width: 900px) {
+    .mm-hero {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+
+    .mm-hero-side {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .mm-hero-figure {
+      margin-bottom: 0;
+    }
+
+    .mm-layout {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      margin-top: 3rem;
+    }
+
+    .mm-toc {
+      position: static;
+    }
+
+    .mm-toc nav {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0 1rem;
+    }
+
+    .mm-home {
+      display: none;
+    }
+
+    .mm-content {
+      max-width: none;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .mm-hero {
+      padding-top: 1rem;
+      border-top-width: 2px;
+    }
+
+    .mm-hero h1 {
+      font-size: 3.15rem;
+    }
+
+    .mm-lede {
+      font-size: 0.98rem;
+    }
+
+    .mm-hero-side {
+      display: block;
+    }
+
+    .mm-hero-figure {
+      margin-bottom: 1.5rem;
+    }
+
+    .mm-benchmark {
+      padding: 1.3rem;
+      box-shadow: 7px 7px 0 #e8e9e2;
+    }
+
+    .mm-citation-note {
+      grid-template-columns: 1fr;
+      gap: 0.45rem;
+    }
+
+    .mm-toc nav {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .mm-content h2 {
+      font-size: 1.5rem;
+    }
+
+    .mm-routes,
+    .mm-definition-grid,
+    .mm-balance {
+      grid-template-columns: 1fr;
+    }
+
+    .mm-routes div + div {
+      border-left: 0;
+      border-top: 1px solid var(--mm-line);
+    }
+
+    .mm-definition-grid {
+      gap: 1.2rem;
+    }
+
+    .mm-theorem {
+      padding: 1.5rem 1.3rem;
+    }
+
+    .mm-theorem p {
+      font-size: 1rem;
+    }
+
+    .mm-mechanism-list > div {
+      grid-template-columns: 1fr;
+      gap: 0.45rem;
+    }
+
+    .mm-cite {
+      padding: 1.2rem;
+    }
+
+    .mm-cite-meta > div {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+  }
+
+  @media print {
+    :global(.site-header),
+    :global(.site-footer),
+    .mm-actions,
+    .mm-toc,
+    .mm-citation-note,
+    .mm-citation-head button {
+      display: none !important;
+    }
+
+    .mm-hero,
+    .mm-layout {
+      display: block;
+    }
+
+    .mm-benchmark {
+      margin-top: 2rem;
+      box-shadow: none;
+    }
+
+    .mm-section {
+      break-inside: avoid;
+      margin-bottom: 2.5rem;
+    }
+  }
+</style>
