@@ -176,6 +176,14 @@ em {
   margin-bottom: 0.45rem;
 }
 
+.hero h1 .name-zh {
+  font-size: 0.6em;
+  font-weight: 400;
+  color: var(--muted);
+  margin-left: 0.15em;
+  white-space: nowrap;
+}
+
 .hero .role {
   font-size: 0.95rem;
   color: var(--muted);
