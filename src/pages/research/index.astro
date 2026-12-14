@@ -31,7 +31,7 @@ const groups = TOPICS.map((t) => ({
         <h2>{group.name}</h2>
         <p>{group.blurb}</p>
         {group.items.map((paper) => (
-          <PaperItem paper={paper} showHook />
+          <PaperItem paper={paper} showAbstract />
         ))}
       </section>
     ))

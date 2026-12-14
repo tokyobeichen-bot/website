@@ -28,6 +28,81 @@ export type Paper = {
   bibtex: string;
 };
 
+export type PaperFigure = {
+  src: string;
+  alt: string;
+  caption: string;
+  width: number;
+  height: number;
+};
+
+// 每项研究配一张来自论文或报告的代表性图片，研究总页和论文详情页共用。
+export const PAPER_FIGURES: Record<string, PaperFigure> = {
+  "policy-orientation-official-turnover-bankruptcy": {
+    src: "/images/research/official-turnover-bankruptcy-trends.png",
+    alt: "2014至2019年，改革后更换与未更换市委书记的城市受理破产案件数变化趋势",
+    caption:
+      "Bankruptcy filings after the 2016 reform, comparing cities with and without a change of party secretary.",
+    width: 2078,
+    height: 1468,
+  },
+  "bankruptcy-resolution-corporate-debt-maturity": {
+    src: "/images/research/bankruptcy-efficiency-creditor-coordination.png",
+    alt: "低破产效率与高破产效率情形下，债务清偿顺序和债权人受偿方式对比",
+    caption:
+      "Creditor coordination under low versus high bankruptcy efficiency.",
+    width: 2138,
+    height: 1528,
+  },
+  "distributive-effects-online-judicial-auctions": {
+    src: "/images/research/online-judicial-auctions-gdp.png",
+    alt: "2012至2020年中国司法拍卖成交额占GDP比重的柱状图",
+    caption: "Judicial auction transactions as a share of China's GDP, 2012–2020.",
+    width: 1772,
+    height: 1246,
+  },
+  "blacklists-to-bankruptcy-personal-insolvency": {
+    src: "/images/research/personal-insolvency-baidu-index.png",
+    alt: "地级市个人破产制度推出前后，个人破产百度搜索指数的月度变化",
+    caption:
+      "Baidu search interest in personal bankruptcy around the introduction of local personal insolvency frameworks.",
+    width: 2110,
+    height: 1232,
+  },
+  "social-network-density-bankruptcy-resolution": {
+    src: "/images/research/social-network-bankruptcy-tribunals.png",
+    alt: "破产审判庭设立前后，破产案件数及其占存续企业和退出企业比例的动态效应",
+    caption:
+      "Dynamic effects of bankruptcy tribunal establishment on corporate bankruptcy resolution.",
+    width: 2802,
+    height: 1030,
+  },
+  "too-insolvent-to-go-bankrupt": {
+    src: "/images/research/bankruptcy-trustees-map.png",
+    alt: "2017年和2024年中国各城市活跃破产管理人数量，以及两年间变化的分布图",
+    caption:
+      "Active bankruptcy trustees across Chinese cities in 2017 and 2024, and the change between the two years.",
+    width: 2688,
+    height: 984,
+  },
+  "limited-limited-liability": {
+    src: "/images/research/entrepreneurship-reentry-event-study.png",
+    alt: "企业破产程序完成前后，创始人重新创业概率的事件研究估计结果",
+    caption:
+      "Entrepreneurship reentry relative to bankruptcy completion, event-study estimates.",
+    width: 2098,
+    height: 1398,
+  },
+  "tradeoffs-building-bankruptcy-system": {
+    src: "/images/research/debtor-creditor-rights-legal-traditions.png",
+    alt: "1805至1910年不同法律传统下债务人权利与债权人权利的变化",
+    caption:
+      "Debtor and creditor rights across legal traditions, 1805–1910. Source: Sgard (2006).",
+    width: 2628,
+    height: 1404,
+  },
+};
+
 export const papers: Paper[] = [
   {
     slug: "policy-orientation-official-turnover-bankruptcy",

@@ -5,10 +5,10 @@ import { SITE } from "../data/site";
 const staticPaths = [
   "/",
   "/research/",
-  "/publications/",
   "/teaching/",
   "/cv/",
   "/zh/",
+  "/bankruptcy-mm/",
 ];
 
 export const GET: APIRoute = () => {

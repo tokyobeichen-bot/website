@@ -1,16 +1,29 @@
 ---
-import { authorLine, statusLabel, type Paper } from "../data/papers";
+import {
+  authorLine,
+  statusLabel,
+  PAPER_FIGURES,
+  type Paper,
+} from "../data/papers";
 
 type Props = {
   paper: Paper;
   showStatus?: boolean;
   showHook?: boolean;
+  showAbstract?: boolean;
   lang?: "en" | "zh";
 };
-const { paper, showStatus = true, showHook = false, lang = "en" } = Astro.props;
+const {
+  paper,
+  showStatus = true,
+  showHook = false,
+  showAbstract = false,
+  lang = "en",
+} = Astro.props;
 
 const hookText = lang === "zh" ? paper.hookZh : paper.hook;
 const byline = lang === "zh" ? paper.bylineZh : paper.bylineEn;
+const figure = PAPER_FIGURES[paper.slug];
 const selfNames = ["Michael Beichen Huang", "黄北辰"];
 
 const venueText = () => {
@@ -49,4 +62,27 @@ const venueText = () => {
     <span class="venue">{venueText()}</span>
   </p>
   {showHook && hookText && <p class="paper-hook">{hookText}</p>}
+  {
+    showAbstract && (
+      <>
+        <details class="paper-abstract">
+          <summary>Click to read abstract</summary>
+          <p>{paper.abstract}</p>
+        </details>
+        {figure && (
+          <figure class="paper-figure">
+            <img
+              src={figure.src}
+              alt={figure.alt}
+              width={figure.width}
+              height={figure.height}
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>{figure.caption}</figcaption>
+          </figure>
+        )}
+      </>
+    )
+  }
 </div>
