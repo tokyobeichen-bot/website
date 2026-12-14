@@ -249,6 +249,31 @@ export const papers: Paper[] = [
 }`,
   },
 
+  {
+    slug: "tradeoffs-building-bankruptcy-system",
+    title: "破产制度建设的权衡：来自中国的证据",
+    titleEn:
+      "The Trade-offs in Building a Bankruptcy System: Evidence from China",
+    hook: "Debt resolution protects creditors first and debtors later. Chinese cities follow the same logic: where entrepreneurs need insurance more and moral hazard is milder, bankruptcy adjudication funds get set up earlier.",
+    hookZh:
+      "债务清理制度往往先保护债权人、后保护债务人。中国的地级市也循着这条线：越需要为企业家提供保险、道德风险越小的地方，破产审判基金设立得越早。",
+    authors: ["黄北辰", "姚洋", "郑东雅"],
+    bylineEn: "Michael Beichen Huang, with Yang Yao and Dongya Zheng",
+    bylineZh: "黄北辰（与姚洋、郑东雅合作）",
+    status: "inprogress",
+    year: "2026",
+    abstract:
+      "Transnational data show that countries tend to prioritize creditor protection early in the design of debt resolution systems and shift toward debtor protection as economies develop. This is consistent with the view that moral hazard from bankruptcy is severe at low levels of development, while the insurance value bankruptcy provides to entrepreneurs matters more later on. Using variation across Chinese prefecture-level cities in the building of local bankruptcy institutions, this paper quantifies the pattern. Bankruptcy adjudication funds, which cover administrator fees in cases with no realizable assets and raise the likelihood that local courts accept a case, are the object of study. Cities with a greater need to provide insurance value to entrepreneurs, and cities where bankruptcy entails less moral hazard, established these funds earlier. The result is robust across specifications and supports the efficiency hypothesis of institutional change.",
+    keywords: ["制度变迁", "企业家精神", "道德风险", "效率假说"],
+    topics: ["Bankruptcy and Judicial Efficiency"],
+    bibtex: `@unpublished{huang2026tradeoffs,
+  author = {Huang, Michael Beichen, with Yang Yao and Dongya Zheng},
+  title  = {The Trade-offs in Building a Bankruptcy System: Evidence from China},
+  year   = {2026},
+  note   = {Work in progress}
+}`,
+  },
+
   // ── 待启用：确认披露口径后，删掉下面的注释符号即可上线 ──────────────────
   // {
   //   slug: "institutions-for-failure-incentives-for-entry",

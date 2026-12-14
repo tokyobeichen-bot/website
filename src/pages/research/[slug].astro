@@ -55,6 +55,25 @@ const articleLd = {
   ...(paper.keywords ? { keywords: paper.keywords.join(", ") } : {}),
   ...(paper.doi ? { sameAs: [`https://doi.org/${paper.doi}`] } : {}),
 };
+
+// Google Scholar 靠 Highwire Press 的 citation_* 标签识别论文页面，缺失则基本不收录
+const pdfUrl = paper.pdf ? new URL(paper.pdf, SITE.url).toString() : undefined;
+const pageParts = paper.pages ? paper.pages.split(/[-\u2013\u2014]/) : [];
+const citationMeta: { name: string; content: string }[] = [
+  { name: "citation_title", content: paper.title },
+  ...paper.authors.map((a) => ({ name: "citation_author", content: a })),
+  { name: "citation_publication_date", content: paper.year },
+  ...(paper.status === "published" && paper.venue
+    ? [{ name: "citation_journal_title", content: paper.venue }]
+    : []),
+  ...(paper.volume ? [{ name: "citation_volume", content: paper.volume }] : []),
+  ...(pageParts[0] ? [{ name: "citation_firstpage", content: pageParts[0].trim() }] : []),
+  ...(pageParts[1] ? [{ name: "citation_lastpage", content: pageParts[1].trim() }] : []),
+  ...(paper.doi ? [{ name: "citation_doi", content: paper.doi }] : []),
+  ...(pdfUrl ? [{ name: "citation_pdf_url", content: pdfUrl }] : []),
+  { name: "citation_abstract", content: paper.abstract },
+  ...(paper.keywords ? [{ name: "citation_keywords", content: paper.keywords.join("; ") }] : []),
+];
 ---
 
 <Base
@@ -63,6 +82,10 @@ const articleLd = {
   path={`/research/${paper.slug}/`}
   jsonLd={articleLd}
 >
+  <Fragment slot="head">
+    {citationMeta.map((m) => <meta name={m.name} content={m.content} />)}
+  </Fragment>
+
   <article class="paper-page">
     <a class="backlink" href="/research/">← Research</a>
 
