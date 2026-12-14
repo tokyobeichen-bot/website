@@ -87,6 +87,19 @@ const papersFor = (slugs: string[]) =>
     </p>
   </section>
 
+  <figure class="paper-figure home-overview-figure">
+    <img
+      src="/images/research/china-bankruptcy-cases-1989-2022.png"
+      alt="1989至2022年中国破产案件数量变化，2016年后案件数量快速上升"
+      width="2264"
+      height="1546"
+      decoding="async"
+    />
+    <figcaption>
+      中国破产案件数量（1989—2022年）。数据来源：Li and Ponticelli (2022) 提供1989—2017年数据；2018—2022年数据来自最高人民法院。
+    </figcaption>
+  </figure>
+
   <div class="research-groups" aria-label="三类研究问题">
     {researchGroups.map((group) => (
       <section class={`research-group tone-${group.tone}`} aria-labelledby={`research-group-${group.number}`}>
@@ -100,7 +113,7 @@ const papersFor = (slugs: string[]) =>
         <p class="research-question">{group.question}</p>
         <div class="research-papers">
           {papersFor(group.slugs).map((paper) => (
-            <PaperItem paper={paper} showHook lang="zh" />
+            <PaperItem paper={paper} showHook showHomeFigure lang="zh" />
           ))}
         </div>
       </section>
