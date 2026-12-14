@@ -1,12 +1,47 @@
 ---
 import Base from "../../layouts/Base.astro";
 import PaperItem from "../../components/PaperItem.astro";
-import { papers, TOPICS } from "../../data/papers";
+import { papers } from "../../data/papers";
 
-const groups = TOPICS.map((t) => ({
-  ...t,
-  items: papers.filter((p) => p.topics.includes(t.name)),
-})).filter((g) => g.items.length > 0);
+const researchGroups = [
+  {
+    name: "How do bankruptcy institutions develop?",
+    question:
+      "Why did the government initially restrict bankruptcy and later encourage it? How did the central reform agenda shape case acceptance and local institutions through turnover of local officials? Why are no-asset cases difficult to finance, and how is this problem related to the shortage of bankruptcy lawyers?",
+    slugs: [
+      "tradeoffs-building-bankruptcy-system",
+      "policy-orientation-official-turnover-bankruptcy",
+      "too-insolvent-to-go-bankrupt",
+    ],
+  },
+  {
+    name: "Bankruptcy, Debt Resolution, and Corporate Financing",
+    question:
+      "Why do long-term creditors benefit from faster bankruptcy proceedings? How do online judicial auctions affect credit for firms of different sizes? How does social network density shape firms' use of formal bankruptcy, their choice between liquidation and reorganization, and their access to financing?",
+    slugs: [
+      "bankruptcy-resolution-corporate-debt-maturity",
+      "distributive-effects-online-judicial-auctions",
+      "social-network-density-bankruptcy-resolution",
+    ],
+  },
+  {
+    name: "Bankruptcy, Entrepreneurship, and Economic Growth",
+    question:
+      "Why does corporate bankruptcy reform affect entrepreneurship in China? Have the personal bankruptcy and centralized debt-resolution pilots worked?",
+    slugs: [
+      "limited-limited-liability",
+      "blacklists-to-bankruptcy-personal-insolvency",
+    ],
+  },
+];
+
+const groups = researchGroups.map((group) => ({
+  ...group,
+  items: group.slugs.flatMap((slug) => {
+    const paper = papers.find((item) => item.slug === slug);
+    return paper ? [paper] : [];
+  }),
+}));
 ---
 
 <Base
@@ -43,7 +78,7 @@ const groups = TOPICS.map((t) => ({
     groups.map((group) => (
       <section>
         <h2>{group.name}</h2>
-        <p>{group.blurb}</p>
+        <p>{group.question}</p>
         {group.items.map((paper) => (
           <PaperItem paper={paper} showAbstract />
         ))}

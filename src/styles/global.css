@@ -218,6 +218,149 @@ em {
   color: var(--rule);
 }
 
+/* ---------- 首页研究问题 ---------- */
+
+.research-groups {
+  display: grid;
+  gap: 1.35rem;
+  margin-top: 2rem;
+}
+
+.research-group {
+  --group-bg: #f5f0e8;
+  --group-border: #e4dacb;
+  --group-accent: #8a5a44;
+  padding: 1.45rem 1.5rem 0.55rem;
+  background: var(--group-bg);
+  border: 1px solid var(--group-border);
+  border-radius: 3px;
+}
+
+.research-group.tone-institutions {
+  --group-bg: #f5f0e8;
+  --group-border: #e4dacb;
+  --group-accent: #8a5a44;
+}
+
+.research-group.tone-finance {
+  --group-bg: #edf3ef;
+  --group-border: #d8e2db;
+  --group-accent: #5b7666;
+}
+
+.research-group.tone-entrepreneurship {
+  --group-bg: #eef2f5;
+  --group-border: #d8e1e7;
+  --group-accent: #5c7280;
+}
+
+.research-group-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.research-number {
+  flex: 0 0 auto;
+  padding-top: 0.12rem;
+  color: var(--group-accent);
+  font-family: var(--serif);
+  font-size: 1.65rem;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.research-field {
+  margin: 0 0 0.2rem;
+  color: var(--muted);
+  font-size: 0.74rem;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+}
+
+.research-group h2,
+.research-group h2:first-of-type {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 1.22rem;
+  line-height: 1.5;
+}
+
+.research-question {
+  margin: 1rem 0 0;
+  color: #3f3f45;
+  font-size: 0.94rem;
+  line-height: 1.85;
+}
+
+.research-papers {
+  margin-top: 0.65rem;
+}
+
+.research-group .paper {
+  padding: 1rem 0;
+  border-bottom-color: var(--group-border);
+}
+
+.research-group .paper-title {
+  font-size: 0.99rem;
+  line-height: 1.55;
+}
+
+.research-group .paper-title a:hover {
+  color: var(--group-accent);
+}
+
+.research-group .paper-hook {
+  border-left-color: var(--group-border);
+}
+
+.home-guide {
+  margin-top: 2rem;
+  border-top: 1px solid var(--rule);
+}
+
+.guide-item {
+  display: grid;
+  grid-template-columns: 5.2rem 1fr auto;
+  align-items: start;
+  gap: 1rem;
+  padding: 1.05rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  color: var(--body);
+}
+
+.guide-label {
+  color: var(--accent);
+  font-family: var(--serif);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.guide-description {
+  color: #4a4a4f;
+  font-size: 0.9rem;
+  line-height: 1.75;
+}
+
+.guide-arrow {
+  color: var(--muted);
+  line-height: 1.75;
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.guide-item:hover .guide-arrow {
+  color: var(--accent);
+  transform: translateX(0.18rem);
+}
+
+.guide-item:hover .guide-label {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 /* ---------- 博士论文 ---------- */
 
 .dissertation-title {
@@ -580,6 +723,23 @@ code {
   }
   .paper-page h1 {
     font-size: 1.4rem;
+  }
+  .research-group {
+    padding: 1.2rem 1.05rem 0.35rem;
+  }
+  .research-group-heading {
+    gap: 0.75rem;
+  }
+  .research-number {
+    font-size: 1.4rem;
+  }
+  .research-group h2,
+  .research-group h2:first-of-type {
+    font-size: 1.12rem;
+  }
+  .guide-item {
+    grid-template-columns: 4.3rem 1fr auto;
+    gap: 0.7rem;
   }
   dl.meta {
     grid-template-columns: 1fr;

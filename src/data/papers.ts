@@ -289,7 +289,6 @@ export const papers: Paper[] = [
     hookZh:
       "破产本身要花钱，有些企业的财产连程序费都付不起。政府出资的破产援助基金补上这笔钱之后，破产立案率上升，本地的破产管理人市场被培育起来，存续企业的用工和外部融资也随之增加。",
     authors: ["Michael Beichen Huang", "Yiqi Tang", "Shijie Zhao"],
-    note: "Authors contributed equally; listed alphabetically.",
     status: "working",
     year: "2026",
     abstract:

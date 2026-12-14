@@ -5,8 +5,52 @@ import Dissertation from "../../components/Dissertation.astro";
 import { SITE } from "../../data/site";
 import { papers } from "../../data/papers";
 
-const published = papers.filter((p) => p.status === "published");
-const working = papers.filter((p) => p.status !== "published");
+const researchGroups = [
+  {
+    number: "01",
+    field: "新制度经济学",
+    tone: "institutions",
+    title: "破产制度是如何建立的？",
+    question:
+      "为什么一开始政府对其约束较多而后转向推动？中央推动企业破产改革的政策导向，如何通过地方官员变更传导至案件受理和配套制度建设？无产可破案件的融资问题为何与破产律师不足有密切的关系？",
+    slugs: [
+      "tradeoffs-building-bankruptcy-system",
+      "policy-orientation-official-turnover-bankruptcy",
+      "too-insolvent-to-go-bankrupt",
+    ],
+  },
+  {
+    number: "02",
+    field: "金融学",
+    tone: "finance",
+    title: "破产制度、债务处置方式与企业融资",
+    question:
+      "破产审理效率提高后，长期债权人为何受益？网络司法拍卖如何改变不同规模企业的融资机会？社会网络密度如何影响企业进入正式破产程序的意愿、选择清算还是重整、这如何影响到企业融资？",
+    slugs: [
+      "bankruptcy-resolution-corporate-debt-maturity",
+      "distributive-effects-online-judicial-auctions",
+      "social-network-density-bankruptcy-resolution",
+    ],
+  },
+  {
+    number: "03",
+    field: "企业经济学",
+    tone: "entrepreneurship",
+    title: "破产制度与创业、经济增长",
+    question:
+      "为何在中国企业破产制度的改善会影响到个人创业？个人破产/债务集中清理的试点到底是否有作用？",
+    slugs: [
+      "limited-limited-liability",
+      "blacklists-to-bankruptcy-personal-insolvency",
+    ],
+  },
+];
+
+const papersFor = (slugs: string[]) =>
+  slugs.flatMap((slug) => {
+    const paper = papers.find((item) => item.slug === slug);
+    return paper ? [paper] : [];
+  });
 ---
 
 <Base
@@ -23,15 +67,15 @@ const working = papers.filter((p) => p.status !== "published");
     </p>
 
     <p>
-      中国2007年开始施行《企业破产法》。此后近十年，全国法院受理的企业破产案件数量一直处在较低水平；2016年前后出现明显转折，案件数量快速上升。
+      中国2007年开始施行《企业破产法》。此后近十年，全国法院受理的企业破产案件数量一直处在较低水平；2016年，伴随着“供给侧改革”相关的一系列制度推进，以及中国经济的周期性调整（尤其在2020年后），破产案件数量快速上升，到2025年超过35000件，年均复合增速（近10年）约23%，远高于同期GDP现价年均约7.3%的增速。
     </p>
 
     <p>
-      2016年之后，法条本身没有改动，变化发生在法条周围：专门的破产审判庭陆续设立，网络司法拍卖推开，中央层面持续释放推动破产制度建设的政策信号。我的研究跟着这个转折走——一套处理企业失败的制度如何建立并运转起来，它的运转方式又如何改写两件企业最在意的事：怎么借钱，以及敢不敢开一家新公司。
+      破产制度从约束重重到广泛应用，既反映了制度的迅速突破、又反过来对中国经济将产生深远的影响。
     </p>
 
     <p>
-      下面几篇把这个转折拆成几个机制来看：谁在推动制度落地，拍卖场搬到网上之后发生了什么，审理加快对一位在一年期和十年期贷款之间犹豫的银行值多少钱，以及为失败的创业者提供保护能不能催出更多创业者。
+      我的研究处于新制度经济学、金融学与企业经济学的交叉领域，主要回答3个问题：
     </p>
 
     <p class="quicklinks">
@@ -43,20 +87,56 @@ const working = papers.filter((p) => p.status !== "published");
     </p>
   </section>
 
-  <h2>研究方向</h2>
-  <p>破产制度与司法效率；个人破产与债务重组；法律与金融；公共财政。</p>
-  <p class="small">研究想法见 <a href="/ideas/">Ideas</a>，当前收录<a href="/bankruptcy-mm/">《破产制度的 MM 定理》</a>，从完全市场与对称信息的基准情形出发，梳理破产制度影响经济效率的主要机制。</p>
+  <div class="research-groups" aria-label="三类研究问题">
+    {researchGroups.map((group) => (
+      <section class={`research-group tone-${group.tone}`} aria-labelledby={`research-group-${group.number}`}>
+        <div class="research-group-heading">
+          <span class="research-number" aria-hidden="true">{group.number}</span>
+          <div>
+            <p class="research-field">{group.field}</p>
+            <h2 id={`research-group-${group.number}`}>{group.title}</h2>
+          </div>
+        </div>
+        <p class="research-question">{group.question}</p>
+        <div class="research-papers">
+          {papersFor(group.slugs).map((paper) => (
+            <PaperItem paper={paper} showHook lang="zh" />
+          ))}
+        </div>
+      </section>
+    ))}
+  </div>
+
+  <nav class="home-guide" aria-label="主页导览">
+    <a class="guide-item" href="/ideas/">
+      <span class="guide-label">Ideas</span>
+      <span class="guide-description">我做的以上学术实证研究，只是人类有关破产制度的学术讨论的冰山一角。我在 Ideas 中整理了相关文献与分析框架（目前仅限于经济学；法学待未来整理），作为这些实证研究的参照。</span>
+      <span class="guide-arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="guide-item" href="/research/">
+      <span class="guide-label">Research</span>
+      <span class="guide-description">可进一步查看我的研究摘要与 PDF（部分可见）。</span>
+      <span class="guide-arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="guide-item" href="/teaching/">
+      <span class="guide-label">Teaching</span>
+      <span class="guide-description">未来会上线法律与制度经济学课程相关的资料。</span>
+      <span class="guide-arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="guide-item" href="/cv/">
+      <span class="guide-label">CV</span>
+      <span class="guide-description">可查看我的个人经历。</span>
+      <span class="guide-arrow" aria-hidden="true">→</span>
+    </a>
+  </nav>
 
   <Dissertation lang="zh" />
 
-  <h2>期刊论文</h2>
-  {published.map((paper) => <PaperItem paper={paper} showHook lang="zh" />)}
-
-  <h2>工作论文与在研工作</h2>
-  {working.map((paper) => <PaperItem paper={paper} showHook lang="zh" />)}
-
   <h2>教学</h2>
   <p>公共经济理论（博士研究生）；法律与制度经济学（博士研究生）；财政学（本科生）。</p>
+
+  <h2>友情链接</h2>
+  <p><a href="https://shijiezhao.zhaoshijie5717.chatgpt.site/" target="_blank" rel="noopener noreferrer">赵诗杰个人网站</a></p>
 
   <p class="rule-top small">
     完整写作清单见 <a href="/publications/">Publications</a>，论文摘要与代表性图片见 <a href="/research/">Research</a>，研究笔记见 <a href="/ideas/">Ideas</a>，英文主页在 <a href="/">此处</a>。
