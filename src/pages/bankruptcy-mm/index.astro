@@ -54,6 +54,7 @@ const pageLd = {
   </Fragment>
 
   <div class="mm-page">
+    <p class="mm-publications-link"><a href="/publications/">← Publications</a><span>/</span> Research notes</p>
     <header class="mm-hero">
       <div class="mm-hero-main">
         <p class="mm-eyebrow">研究笔记 · 破产制度</p>
@@ -86,21 +87,6 @@ const pageLd = {
           />
           <figcaption><span>图 1</span>　无摩擦基准中的制度无关性。不同制度配置指向相同的效率结果，图下缘的裂痕与缺片象征现实摩擦。</figcaption>
         </figure>
-        <div class="mm-benchmark" aria-label="MM 定理的两个基准假设">
-          <p class="mm-card-label">基准世界</p>
-          <div class="mm-assumption">
-            <span class="mm-index">01</span>
-            <div><strong>完全市场</strong><p>不存在由市场不完全引致的风险分摊问题。</p></div>
-          </div>
-          <div class="mm-assumption">
-            <span class="mm-index">02</span>
-            <div><strong>对称信息</strong><p>不存在由信息不对称引致的代理问题。</p></div>
-          </div>
-          <div class="mm-result">
-            <span>效率结论</span>
-            <p>制度偏向与制度是否存在，均不改变经济效率。</p>
-          </div>
-        </div>
       </div>
     </header>
 
@@ -347,13 +333,32 @@ const pageLd = {
     color: var(--mm-ink);
   }
 
+  .mm-publications-link {
+    display: flex;
+    gap: 0.65rem;
+    align-items: center;
+    margin: 0 0 1.4rem;
+    color: var(--mm-muted);
+    font-size: 0.73rem;
+    letter-spacing: 0.03em;
+  }
+
+  .mm-publications-link a {
+    color: var(--mm-green);
+    border: 0;
+  }
+
+  .mm-publications-link span {
+    color: #b6b8b1;
+  }
+
   .mm-hero {
     display: grid;
     grid-template-columns: minmax(0, 1.15fr) minmax(20rem, 0.85fr);
     gap: 4.5rem;
     align-items: center;
-    padding: 2rem 0 3.5rem;
-    border-top: 3px solid var(--mm-green);
+    padding: 2.4rem 0 3.4rem;
+    border-top: 2px solid var(--mm-green);
     border-bottom: 1px solid var(--mm-line);
   }
 
@@ -372,9 +377,9 @@ const pageLd = {
     margin: 0;
     color: var(--mm-ink);
     font-family: var(--serif);
-    font-size: clamp(3.2rem, 6vw, 5.8rem);
-    line-height: 1.02;
-    letter-spacing: -0.055em;
+    font-size: clamp(3rem, 5vw, 4.8rem);
+    line-height: 1.06;
+    letter-spacing: -0.045em;
   }
 
   .mm-hero h1 span {
@@ -455,7 +460,6 @@ const pageLd = {
     object-fit: cover;
     background: #f4ecdc;
     border: 1px solid #ded5c3;
-    box-shadow: 8px 8px 0 #ece7dc;
   }
 
   .mm-hero-figure figcaption {
@@ -983,10 +987,7 @@ const pageLd = {
     }
 
     .mm-hero-side {
-      display: grid;
-      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-      gap: 1.5rem;
-      align-items: start;
+      max-width: 38rem;
     }
 
     .mm-hero-figure {

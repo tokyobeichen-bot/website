@@ -20,6 +20,7 @@ export const SITE = {
 };
 
 export const NAV = [
+  { href: "/publications/", label: "Publications" },
   { href: "/research/", label: "Research" },
   { href: "/teaching/", label: "Teaching" },
   { href: "/cv/", label: "CV" },

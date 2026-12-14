@@ -1,0 +1,362 @@
+---
+import Base from "../layouts/Base.astro";
+import PaperItem from "../components/PaperItem.astro";
+import { byStatus } from "../data/papers";
+
+const published = byStatus("published").sort(
+  (a, b) => Number(b.year) - Number(a.year),
+);
+const working = [
+  ...byStatus("rr"),
+  ...byStatus("working"),
+  ...byStatus("inprogress"),
+];
+---
+
+<Base
+  title="Publications — Michael Beichen Huang"
+  description="Journal articles, working papers, and research notes by Michael Beichen Huang on bankruptcy institutions, judicial efficiency, corporate finance, and personal insolvency."
+  path="/publications/"
+>
+  <div class="publications-page">
+    <header class="pub-hero">
+      <p class="pub-kicker">Research & Writing</p>
+      <h1>Publications</h1>
+      <p class="pub-intro">
+        Research on bankruptcy institutions, judicial efficiency, corporate
+        finance, and personal insolvency. Each paper title leads to its
+        abstract, representative figure, and citation record.
+      </p>
+      <p class="pub-contents">
+        <a href="#research-notes">Research notes</a>
+        <a href="#journal-articles">Journal articles <span>{String(published.length).padStart(2, "0")}</span></a>
+        <a href="#working-papers">Working papers <span>{String(working.length).padStart(2, "0")}</span></a>
+      </p>
+    </header>
+
+    <section id="research-notes" class="pub-note" aria-labelledby="mm-note-title">
+      <div class="pub-note-copy">
+        <p class="pub-label">Research note · 2024</p>
+        <h2 id="mm-note-title">破产制度的 <em>MM</em> 定理</h2>
+        <p class="pub-note-subtitle">A Modigliani–Miller benchmark for bankruptcy institutions</p>
+        <p class="pub-note-abstract">
+          如果市场完全、信息对称，破产制度偏向债权人还是债务人，甚至是否存在，都不会影响经济效率。这篇研究笔记从这一基准出发，梳理信贷配给、代理冲突、风险分担与集体行动如何塑造现实中的制度选择。
+        </p>
+        <p class="pub-note-meta">黄北辰　·　原组会分享：2024 年 4 月 11 日</p>
+        <div class="pub-note-links">
+          <a class="pub-primary" href="/bankruptcy-mm/">阅读研究笔记</a>
+          <a href="/bankruptcy-mm/#cite">引用格式</a>
+          <a href="/papers/bankruptcy-background-literature-questions.pdf" target="_blank" rel="noopener">原始 PPT</a>
+        </div>
+      </div>
+      <figure class="pub-note-figure">
+        <img
+          src="/images/mm-bankruptcy-illustration.jpg"
+          alt="破产制度 MM 定理概念图：天平两侧分别为债权人保护与债务人保护"
+          width="1400"
+          height="1021"
+          loading="eager"
+          decoding="async"
+        />
+        <figcaption>完全市场与对称信息下的制度无关性</figcaption>
+      </figure>
+    </section>
+
+    <div class="pub-list">
+      <section id="journal-articles" class="pub-section">
+        <div class="pub-section-heading">
+          <h2>Journal articles</h2>
+          <span>{String(published.length).padStart(2, "0")}</span>
+        </div>
+        {published.map((paper) => <PaperItem paper={paper} />)}
+      </section>
+
+      <section id="working-papers" class="pub-section">
+        <div class="pub-section-heading">
+          <h2>Working papers and work in progress</h2>
+          <span>{String(working.length).padStart(2, "0")}</span>
+        </div>
+        {working.map((paper) => <PaperItem paper={paper} />)}
+      </section>
+    </div>
+
+    <p class="pub-footer-note">
+      Abstracts and representative figures are collected on the
+      <a href="/research/">research page</a>. A complete record is also
+      maintained on my <a href="/cv/">curriculum vitae</a>.
+    </p>
+  </div>
+</Base>
+
+<style>
+  :global(body:has(.publications-page)) {
+    --measure: 62rem;
+  }
+
+  .publications-page {
+    --pub-green: #234f43;
+    --pub-gold: #9a6a2b;
+    --pub-line: #e1ded6;
+    --pub-muted: #6d706b;
+  }
+
+  .pub-hero {
+    max-width: 47rem;
+    padding: 0.8rem 0 2.6rem;
+    border-bottom: 1px solid var(--pub-line);
+  }
+
+  .pub-kicker,
+  .pub-label {
+    margin: 0 0 0.8rem;
+    color: var(--pub-green);
+    font-size: 0.7rem;
+    font-weight: 650;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .pub-hero h1 {
+    margin: 0;
+    font-size: clamp(2.7rem, 5vw, 4.25rem);
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+  }
+
+  .pub-intro {
+    max-width: 43rem;
+    margin: 1.35rem 0 0;
+    color: #4b4e49;
+    font-family: var(--serif);
+    font-size: 1.04rem;
+    line-height: 1.85;
+  }
+
+  .pub-contents {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.5rem;
+    margin: 1.6rem 0 0;
+    font-size: 0.77rem;
+  }
+
+  .pub-contents a {
+    color: var(--pub-muted);
+    border-bottom-color: transparent;
+  }
+
+  .pub-contents a:hover {
+    color: var(--pub-green);
+    border-bottom-color: var(--pub-green);
+  }
+
+  .pub-contents span {
+    margin-left: 0.25rem;
+    color: #a0a19b;
+    font-family: var(--serif);
+    font-style: italic;
+  }
+
+  .pub-note {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(16rem, 0.8fr);
+    gap: 3.5rem;
+    align-items: center;
+    margin: 3rem 0 4.5rem;
+    padding: 2.4rem 0;
+    border-top: 2px solid var(--pub-green);
+    border-bottom: 1px solid var(--pub-line);
+    scroll-margin-top: 2rem;
+  }
+
+  .pub-note h2 {
+    margin: 0;
+    padding: 0;
+    color: #202421;
+    border: 0;
+    font-size: 2rem;
+    line-height: 1.3;
+  }
+
+  .pub-note h2 em {
+    color: var(--pub-green);
+  }
+
+  .pub-note-subtitle {
+    margin: 0.55rem 0 0;
+    color: var(--pub-muted);
+    font-family: var(--serif);
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  .pub-note-abstract {
+    margin: 1.35rem 0 0;
+    color: #414641;
+    font-size: 0.9rem;
+    line-height: 1.9;
+  }
+
+  .pub-note-meta {
+    margin: 1rem 0 0;
+    color: var(--pub-muted);
+    font-size: 0.75rem;
+  }
+
+  .pub-note-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem 1.2rem;
+    align-items: center;
+    margin-top: 1.5rem;
+    font-size: 0.78rem;
+  }
+
+  .pub-note-links a {
+    color: var(--pub-green);
+  }
+
+  .pub-note-links .pub-primary {
+    padding: 0.45rem 0.75rem;
+    color: #fff;
+    background: var(--pub-green);
+    border: 1px solid var(--pub-green);
+    border-radius: 2px;
+  }
+
+  .pub-note-links .pub-primary:hover {
+    background: #173c32;
+  }
+
+  .pub-note-figure {
+    margin: 0;
+  }
+
+  .pub-note-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #f4ecdc;
+    border: 1px solid #ded5c3;
+  }
+
+  .pub-note-figure figcaption {
+    margin-top: 0.55rem;
+    color: var(--pub-muted);
+    font-size: 0.7rem;
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  .pub-list {
+    max-width: 49rem;
+  }
+
+  .pub-section {
+    margin-bottom: 3.5rem;
+    scroll-margin-top: 2rem;
+  }
+
+  .pub-section-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid #cfd2ca;
+  }
+
+  .pub-section-heading h2 {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-size: 1.35rem;
+  }
+
+  .pub-section-heading > span {
+    color: var(--pub-gold);
+    font-family: var(--serif);
+    font-size: 0.9rem;
+    font-style: italic;
+  }
+
+  .publications-page :global(.paper) {
+    padding: 1.45rem 0;
+  }
+
+  .publications-page :global(.paper-title) {
+    max-width: 43rem;
+    font-size: 1.08rem;
+    line-height: 1.5;
+  }
+
+  .publications-page :global(.paper-meta) {
+    font-size: 0.84rem;
+  }
+
+  .pub-footer-note {
+    max-width: 49rem;
+    margin-top: 1rem;
+    padding-top: 1.4rem;
+    color: var(--pub-muted);
+    border-top: 1px solid var(--pub-line);
+    font-size: 0.8rem;
+    line-height: 1.75;
+  }
+
+  @media (max-width: 760px) {
+    .pub-note {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .pub-note-figure {
+      max-width: 27rem;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .pub-hero {
+      padding-top: 0;
+    }
+
+    .pub-hero h1 {
+      font-size: 2.7rem;
+    }
+
+    .pub-intro {
+      font-size: 0.96rem;
+    }
+
+    .pub-note {
+      margin-top: 2.2rem;
+      padding: 1.8rem 0;
+    }
+
+    .pub-note h2 {
+      font-size: 1.65rem;
+    }
+
+    .pub-note-abstract {
+      font-size: 0.86rem;
+    }
+
+    .pub-section-heading h2 {
+      font-size: 1.18rem;
+    }
+  }
+
+  @media print {
+    .pub-contents,
+    .pub-note-links {
+      display: none;
+    }
+
+    .pub-note,
+    .pub-section {
+      break-inside: avoid;
+    }
+  }
+</style>
