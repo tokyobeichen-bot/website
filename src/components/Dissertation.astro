@@ -1,0 +1,69 @@
+---
+import { SITE } from "../data/site";
+
+type Props = {
+  lang?: "zh" | "en";
+};
+
+const { lang = "en" } = Astro.props;
+const isZh = lang === "zh";
+
+const titleZh = "中国企业破产制度的建立、执行与影响";
+const titleEn = "Establishment, Enforcement and Impact of China’s Corporate Bankruptcy System";
+
+const abstractZh = [
+  "企业破产制度为不完备的市场提供了解决债务清偿问题的框架，促进更多期望收益为正的风险项目投资，在增进效率的同时实现风险的有效分摊。然而，对企业破产程序的欺诈性使用可能导致信贷市场的收缩。本文聚焦中国企业破产制度的建立、执行与影响。有别于对于破产制度细节政策评估式的研究，本文将企业破产制度作为一个整体进行研究，中国等发展中国家采取渐进引入企业破产制度的方式，制度建设的背后有哪些影响因素；地方政府在法律体系中的影响力对企业破产制度的执行会产生什么样的影响；企业破产制度的完善如何影响一般的债务清理方式，如何影响信贷市场。本文首先概述了企业与个人破产制度的一般功能与具体流程，并分析了中国企业破产制度演变的背景。随后，介绍了关于企业破产制度与个人破产制度在经济学、金融学等领域的主要研究成果，同时也包括了历史学、政治学、法学等领域的相关文献。",
+  "在关于破产制度建立的章节中，本文首先分析了美国破产制度的建立过程。工业革命带来对保护企业家精神需求的不断增加，以及19世纪会计制度和公司制度的变革导致了道德风险的降低，这些因素共同推动了美国废除债务人监狱，并建立了更为债务人友好的个人与企业破产制度。其次，本文在背景部分论述了近年来中国破产制度改革对企业家和债务人群体的重要意义。最后，本文通过中国地方自发的破产制度改革验证了上述观点。破产审判基金在中国的破产制度建设中起到关键作用，为无产可破的案件的管理人提供费用支持，是地方政府使用财政资金建立的重要举措，有助于提高地方破产案件的受理概率。本文研究发现，人均新建企业数量越高（表明企业家精神越强）的地级市，以及进行了社会信用城市试点的地级市（表明道德风险越低），破产审判基金设立的概率越大，且设立时间越早。这一结果在不同的模型设定下都得到了稳健的验证。",
+  "在关于破产制度执行的章节中，本文研究了在中央政府已经在2016年后明确改变政策导向之后，这一导向如何传递给地方政府，地方政府对于中央政府号召的执行效果如何。本文利用各地市委书记变更的年份差异构建了多期双重差分模型进行回归分析，发现在2016年后发生市委书记变更的城市，在新官上任后企业破产案件数量的增幅更大。在具体制度建设上，本文发现在2016年后发生市委书记更替的城市在地方破产管理人协会的建立上更为积极，其所在地人民法院对破产案件的受理概率更高。更进一步，相较于本地调任的官员，由外地调任的官员对该地企业破产的推动力度更大。此外，本文通过安慰剂检验发现，在2016年企业破产改革目标提出前，官员变更对所在城市的企业破产案件数量并没有显著的提升作用。这表明官员变更本身带来的影响不足以带来企业破产案件数的大幅上升，而必须与特定年份中央政策导向的改变相挂钩。",
+  "在关于破产制度影响的章节中，本文利用了中国的裁判文书案件库、上市公司数据、全国企业税收调查数据以及城市商业银行数据，研究了破产效率、债务清理方式与债务期限结构之间的关系。本文利用了中国在地级市建立破产审判庭的准自然实验，作为对破产效率的一次相对外生的正向冲击。本文发现破产审判庭的建立将破产案件的持续时间减少了约140天。在某个地区建立了破产审判庭后，该地区的破产案件数量增加了一倍。在企业发生财务困难后，它们倾向于更早地申请破产。换句话说，破产效率的提高促进了债务清理方式的变革。本文运用双重差分法对几个数据集进行了分析，结果显示了一致的回归结果：在一个城市建立破产审判庭后，该地上市公司的长期银行贷款比例、当地税收调查企业的长期负债比例以及当地城市商业银行发放的长期贷款份额都显著增加。长期债权人的受益体现在处于财务困境的企业更倾向于在破产审判庭建立后更早地启动破产程序，这使得进入破产程序的企业具有的清算价值上升。",
+  "区别于大部分关注破产制度细节的文献，本文贯穿的视角是将企业破产制度视为一个整体。破产法的制定、破产案件的受理态度、破产审理的效率，以及与破产相关的各主体的认知与激励，都构成了破产制度的有机组成部分。对于发展中国家而言，引入破产制度不能仅关注法律文件或其他规章的文字变化，而应该考察这个整体运行状态。",
+];
+
+const abstractEn = [
+  "The corporate bankruptcy system provides a framework for addressing debt repayment issues in imperfect markets, promoting more investment in risk projects with positive expected returns, and achieving effective risk sharing while enhancing efficiency. However, fraudulent use of the corporate bankruptcy process can lead to a contraction in credit markets. My focus is on the establishment, implementation, and impact of the corporate bankruptcy system in China. Unlike studies that assess bankruptcy system details and policies, this dissertation examines the corporate bankruptcy system as a whole. It investigates the factors influencing the establishment of local corporate bankruptcy systems in developing countries such as China, examines the influence of local government power within the legal system on the implementation of the corporate bankruptcy system, and explores how the improvement of the corporate bankruptcy system affects debt resolution methods and credit markets. First, I outline the general functions and specific processes of corporate and individual bankruptcy systems, and analyze the background of the evolution of the corporate bankruptcy system in China. Then, I review the main research findings on corporate and individual bankruptcy systems in economics, finance, history, political science, and law.",
+  "In the section on the establishment of the bankruptcy system, I analyze the establishment process of the bankruptcy system in the United States. The increasing demand for protecting entrepreneurial spirit brought about by the Industrial Revolution, as well as the reform of accounting and corporate systems in the 19th century, led to a reduction in moral hazards and drove the United States to abolish debtor's prisons and establish more debtor-friendly individual and corporate bankruptcy systems. Secondly, I discuss the significance of recent reforms to the Chinese bankruptcy system for entrepreneurs and debtors. Finally, I validate these points through an analysis of spontaneous local bankruptcy system reforms in China. The establishment of bankruptcy adjudication funds plays a crucial role in China's bankruptcy system development by providing financial support to administrators of cases where the debtor has no assets, which is an important measure funded by local governments to improve the likelihood of local bankruptcy cases being accepted. My research finds that cities with higher per capita new business establishments (indicating stronger entrepreneurial spirit) and cities participating in social credit city trials (indicating lower moral hazards) are more likely to establish bankruptcy adjudication funds, and they establish them earlier. This result is robust across different model specifications.",
+  "In the section on the implementation of the bankruptcy system, I study how the policy orientation changes made by the central government after 2016 are transmitted to local governments and how effective local governments are in implementing the central government's calls. I use the year differences in changes of city party secretaries to construct a multi-period difference-in-differences model for regression analysis, finding that cities where city party secretaries changed after 2016 experienced a greater increase in the number of corporate bankruptcy cases after the new officials took office. In terms of specific institutional development, I find that cities with changes in city party secretaries after 2016 are more proactive in establishing local bankruptcy administrator associations, and the local courts in these cities are more likely to accept bankruptcy cases. Furthermore, compared to officials transferred locally, those transferred from outside have a greater impetus to promote corporate bankruptcy in their new jurisdictions. In addition, through a placebo test, I find that before the goal of corporate bankruptcy reform was proposed in 2016, changes in officials did not significantly increase the number of corporate bankruptcy cases in their cities. This suggests that the impact of changes in officials alone is not sufficient to significantly increase the number of corporate bankruptcy cases, but must be linked to changes in central policy orientation in specific years.",
+  "In the section on the impact of the bankruptcy system, I utilize China's judicial document database, data on listed companies, national enterprise tax survey data, and data from urban commercial banks to study the relationship between bankruptcy efficiency, debt resolution methods, and debt maturity structure. I use the establishment of bankruptcy courts in prefecture-level cities in China as a quasi-natural experiment to provide a relative exogenous positive shock to bankruptcy efficiency. I find that the establishment of bankruptcy courts reduces the duration of bankruptcy cases by about 140 days. After a bankruptcy court is established in a region, the number of bankruptcy cases in that region doubles. After experiencing financial difficulties, companies tend to apply for bankruptcy earlier. In other words, the improvement in bankruptcy efficiency promotes changes in debt resolution methods. I use a difference-in-differences approach to analyze several datasets and find consistent regression results: after a bankruptcy court is established in a city, the proportion of long-term bank loans for listed companies in that city, the proportion of long-term liabilities for enterprises surveyed for tax purposes in that city, and the share of long-term loans issued by urban commercial banks in that city all significantly increase. The benefits to long-term creditors are reflected in financially distressed companies being more likely to initiate bankruptcy proceedings earlier after the establishment of bankruptcy courts, thereby increasing the liquidation value of companies entering bankruptcy proceedings.",
+  "In contrast to the majority of literature focusing on the details of bankruptcy systems, the overarching perspective of this dissertation is to view the corporate bankruptcy system as a whole. The formulation of bankruptcy laws, the attitude towards accepting bankruptcy cases, the efficiency of bankruptcy proceedings, and the cognitive and incentive aspects of various stakeholders involved in bankruptcy all constitute integral components of the bankruptcy system. For developing countries, the introduction of bankruptcy systems should not only focus on textual changes in laws or regulations but also examine the overall operational status of the system.",
+];
+
+const abstract = isZh ? abstractZh : abstractEn;
+---
+
+<section class="dissertation" aria-labelledby={`dissertation-title-${lang}`}>
+  <h2 id={`dissertation-title-${lang}`}>{isZh ? "博士毕业论文" : "Doctoral Dissertation"}</h2>
+  <h3 class="dissertation-title">
+    {isZh ? titleZh : titleEn}
+    <span class="dissertation-subtitle">{isZh ? titleEn : titleZh}</span>
+  </h3>
+  <p class="paper-meta">{isZh ? "黄北辰 · 北京大学博士学位论文 · 2024年5月" : "Michael Beichen Huang · PhD dissertation, Peking University · May 2024"}</p>
+
+  <figure class="dissertation-figure">
+    <img
+      src="/images/dissertation-framework.png"
+      width="1080"
+      height="892"
+      loading="lazy"
+      decoding="async"
+      alt={isZh ? "博士论文研究框架图：企业破产制度的建立、执行与影响" : "Research framework for the establishment, implementation, and impact of China's corporate bankruptcy system"}
+    />
+    <figcaption class="small">{isZh ? "博士论文研究框架图" : "Research framework of the doctoral dissertation"}</figcaption>
+  </figure>
+
+  <details class="dissertation-abstract-toggle">
+    <summary>{isZh ? "查看摘要" : "Read abstract"}</summary>
+    <div class="abstract dissertation-abstract">
+      {abstract.map((paragraph) => <p>{paragraph}</p>)}
+      <p class="dissertation-keywords">
+        <strong>{isZh ? "关键词" : "Keywords"}</strong>
+        {isZh ? "企业破产，制度变迁，政策导向，债务期限" : "Corporate Bankruptcy; Debt Enforcement; Institution Change; Debt Maturity"}
+      </p>
+    </div>
+  </details>
+
+  <p class="dissertation-request small">
+    <a href={`mailto:${SITE.email}?subject=${encodeURIComponent(isZh ? "索取博士论文原稿" : "Request for doctoral dissertation manuscript")}`}>
+      {isZh ? "感兴趣可向作者索取博士论文原稿。" : "Interested readers may request the doctoral dissertation manuscript from the author."}
+    </a>
+  </p>
+</section>

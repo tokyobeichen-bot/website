@@ -218,6 +218,74 @@ em {
   color: var(--rule);
 }
 
+/* ---------- 博士论文 ---------- */
+
+.dissertation-title {
+  margin-top: 0;
+  margin-bottom: 0.45rem;
+  font-size: 1.08rem;
+  line-height: 1.55;
+}
+
+.dissertation-subtitle {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+
+.dissertation-figure {
+  margin: 1.5rem 0 1.2rem;
+}
+
+.dissertation-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  padding: 0.55rem;
+  background: #ffffff;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+}
+
+.dissertation-figure figcaption {
+  margin-top: 0.45rem;
+  text-align: center;
+}
+
+.dissertation-abstract-toggle {
+  margin-top: 1.2rem;
+}
+
+.dissertation-abstract-toggle summary {
+  width: fit-content;
+  color: var(--accent);
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.dissertation-abstract-toggle[open] summary {
+  margin-bottom: 0.8rem;
+}
+
+.dissertation-abstract {
+  font-size: 0.9rem;
+}
+
+.dissertation-keywords {
+  margin-top: 1.15rem;
+}
+
+.dissertation-keywords strong {
+  margin-right: 0.65rem;
+}
+
+.dissertation-request {
+  margin-top: 0.85rem;
+}
+
 /* ---------- 论文条目 ---------- */
 
 .paper {

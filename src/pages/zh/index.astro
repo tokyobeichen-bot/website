@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import PaperItem from "../../components/PaperItem.astro";
+import Dissertation from "../../components/Dissertation.astro";
 import { SITE } from "../../data/site";
 import { papers } from "../../data/papers";
 
@@ -44,6 +45,9 @@ const working = papers.filter((p) => p.status !== "published");
 
   <h2>研究方向</h2>
   <p>破产制度与司法效率；个人破产与债务重组；法律与金融；公共财政。</p>
+  <p class="small">专题研究笔记：<a href="/bankruptcy-mm/">破产制度的 MM 定理</a>，从完全市场与对称信息的基准情形出发，梳理破产制度影响经济效率的主要机制。</p>
+
+  <Dissertation lang="zh" />
 
   <h2>期刊论文</h2>
   {published.map((paper) => <PaperItem paper={paper} showHook lang="zh" />)}

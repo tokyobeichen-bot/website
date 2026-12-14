@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import PaperItem from "../components/PaperItem.astro";
+import Dissertation from "../components/Dissertation.astro";
 import { SITE } from "../data/site";
 import { papers } from "../data/papers";
 
@@ -76,6 +77,8 @@ const personLd = {
       <a href="/zh/">中文</a>
     </p>
   </section>
+
+  <Dissertation lang="en" />
 
   <h2>Papers</h2>
   {papers.map((paper) => <PaperItem paper={paper} />)}
