@@ -5,6 +5,7 @@ import { SITE } from "../data/site";
 const staticPaths = [
   "/",
   "/research/",
+  "/ideas/",
   "/publications/",
   "/teaching/",
   "/cv/",

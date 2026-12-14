@@ -15,7 +15,7 @@ const working = [
 
 <Base
   title="Publications — Michael Beichen Huang"
-  description="Journal articles, working papers, and research notes by Michael Beichen Huang on bankruptcy institutions, judicial efficiency, corporate finance, and personal insolvency."
+  description="Journal articles and working papers by Michael Beichen Huang on bankruptcy institutions, judicial efficiency, corporate finance, and personal insolvency."
   path="/publications/"
 >
   <div class="publications-page">
@@ -28,39 +28,10 @@ const working = [
         abstract, representative figure, and citation record.
       </p>
       <p class="pub-contents">
-        <a href="#research-notes">Research notes</a>
         <a href="#journal-articles">Journal articles <span>{String(published.length).padStart(2, "0")}</span></a>
         <a href="#working-papers">Working papers <span>{String(working.length).padStart(2, "0")}</span></a>
       </p>
     </header>
-
-    <section id="research-notes" class="pub-note" aria-labelledby="mm-note-title">
-      <div class="pub-note-copy">
-        <p class="pub-label">Research note · 2024</p>
-        <h2 id="mm-note-title">破产制度的 <em>MM</em> 定理</h2>
-        <p class="pub-note-subtitle">A Modigliani–Miller benchmark for bankruptcy institutions</p>
-        <p class="pub-note-abstract">
-          如果市场完全、信息对称，破产制度偏向债权人还是债务人，甚至是否存在，都不会影响经济效率。这篇研究笔记从这一基准出发，梳理信贷配给、代理冲突、风险分担与集体行动如何塑造现实中的制度选择。
-        </p>
-        <p class="pub-note-meta">黄北辰　·　原组会分享：2024 年 4 月 11 日</p>
-        <div class="pub-note-links">
-          <a class="pub-primary" href="/bankruptcy-mm/">阅读研究笔记</a>
-          <a href="/bankruptcy-mm/#cite">引用格式</a>
-          <a href="/papers/bankruptcy-background-literature-questions.pdf" target="_blank" rel="noopener">原始 PPT</a>
-        </div>
-      </div>
-      <figure class="pub-note-figure">
-        <img
-          src="/images/mm-bankruptcy-illustration.jpg"
-          alt="破产制度 MM 定理概念图：天平两侧分别为债权人保护与债务人保护"
-          width="1400"
-          height="1021"
-          loading="eager"
-          decoding="async"
-        />
-        <figcaption>完全市场与对称信息下的制度无关性</figcaption>
-      </figure>
-    </section>
 
     <div class="pub-list">
       <section id="journal-articles" class="pub-section">
@@ -82,8 +53,9 @@ const working = [
 
     <p class="pub-footer-note">
       Abstracts and representative figures are collected on the
-      <a href="/research/">research page</a>. A complete record is also
-      maintained on my <a href="/cv/">curriculum vitae</a>.
+      <a href="/research/">research page</a>, and conceptual notes are on
+      <a href="/ideas/">Ideas</a>. A complete record is also maintained on my
+      <a href="/cv/">curriculum vitae</a>.
     </p>
   </div>
 </Base>

@@ -1,0 +1,337 @@
+---
+import Base from "../../layouts/Base.astro";
+---
+
+<Base
+  title="Ideas — Michael Beichen Huang"
+  description="Analytical frameworks and conceptual notes by Michael Beichen Huang on bankruptcy institutions, credit, contracts, and economic efficiency."
+  path="/ideas/"
+>
+  <div class="ideas-page">
+    <header class="ideas-hero">
+      <p class="ideas-kicker">Frameworks & Research Notes</p>
+      <h1>Ideas</h1>
+      <p class="ideas-intro">
+        Analytical frameworks and conceptual notes behind my research on
+        bankruptcy, contracts, and institutions. Each note develops one
+        question beyond the format of a journal abstract.
+      </p>
+      <p class="ideas-count"><span>01</span> featured research note</p>
+    </header>
+
+    <article class="idea-feature" aria-labelledby="mm-idea-title">
+      <div class="idea-copy">
+        <p class="idea-label">Idea 01 · Bankruptcy institutions</p>
+        <h2 id="mm-idea-title">破产制度的 <em>MM</em> 定理</h2>
+        <p class="idea-subtitle">A Modigliani–Miller benchmark for bankruptcy institutions</p>
+        <p class="idea-abstract">
+          如果市场完全、信息对称，破产制度偏向债权人还是债务人，甚至是否存在，都不会影响经济效率。这篇研究笔记从这一基准出发，梳理信贷配给、代理冲突、风险分担与集体行动如何塑造现实中的制度选择。
+        </p>
+        <p class="idea-meta">黄北辰　·　原组会分享：2024 年 4 月 11 日</p>
+        <div class="idea-links">
+          <a class="idea-primary" href="/bankruptcy-mm/">阅读研究笔记</a>
+          <a href="/bankruptcy-mm/#cite">引用格式</a>
+          <a href="/papers/bankruptcy-background-literature-questions.pdf" target="_blank" rel="noopener">原始 PPT</a>
+        </div>
+      </div>
+      <figure class="idea-figure">
+        <img
+          src="/images/mm-bankruptcy-illustration.jpg"
+          alt="破产制度 MM 定理概念图：天平两侧分别为债权人保护与债务人保护"
+          width="1400"
+          height="1021"
+          loading="eager"
+          decoding="async"
+        />
+        <figcaption>完全市场与对称信息下的制度无关性</figcaption>
+      </figure>
+    </article>
+
+    <nav class="idea-outline" aria-label="研究笔记内容">
+      <a href="/bankruptcy-mm/#framework">
+        <span>01</span>
+        <strong>MM 定理的基准情形</strong>
+        <small>完全市场、对称信息与制度无关性</small>
+      </a>
+      <a href="/bankruptcy-mm/#credit">
+        <span>02</span>
+        <strong>信贷配给与绝对优先权</strong>
+        <small>债权人保护如何扩大契约空间</small>
+      </a>
+      <a href="/bankruptcy-mm/#frictions">
+        <span>03</span>
+        <strong>现实摩擦与制度权衡</strong>
+        <small>代理冲突、风险分担与集体行动</small>
+      </a>
+    </nav>
+
+    <p class="ideas-note">
+      The full note retains its permanent address at
+      <a href="/bankruptcy-mm/">/bankruptcy-mm/</a>, with GB/T 7714, APA 7,
+      and BibTeX formats available for citation.
+    </p>
+  </div>
+</Base>
+
+<style>
+  :global(body:has(.ideas-page)) {
+    --measure: 62rem;
+  }
+
+  .ideas-page {
+    --idea-green: #234f43;
+    --idea-gold: #9a6a2b;
+    --idea-line: #e1ded6;
+    --idea-muted: #6d706b;
+  }
+
+  .ideas-hero {
+    max-width: 47rem;
+    padding: 0.8rem 0 2.6rem;
+    border-bottom: 1px solid var(--idea-line);
+  }
+
+  .ideas-kicker,
+  .idea-label {
+    margin: 0 0 0.8rem;
+    color: var(--idea-green);
+    font-size: 0.7rem;
+    font-weight: 650;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .ideas-hero h1 {
+    margin: 0;
+    font-size: clamp(2.7rem, 5vw, 4.25rem);
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+  }
+
+  .ideas-intro {
+    max-width: 43rem;
+    margin: 1.35rem 0 0;
+    color: #4b4e49;
+    font-family: var(--serif);
+    font-size: 1.04rem;
+    line-height: 1.85;
+  }
+
+  .ideas-count {
+    margin: 1.4rem 0 0;
+    color: var(--idea-muted);
+    font-size: 0.74rem;
+    letter-spacing: 0.03em;
+  }
+
+  .ideas-count span {
+    margin-right: 0.45rem;
+    color: var(--idea-gold);
+    font-family: var(--serif);
+    font-style: italic;
+  }
+
+  .idea-feature {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(16rem, 0.8fr);
+    gap: 3.5rem;
+    align-items: center;
+    margin: 3rem 0 2.5rem;
+    padding: 2.4rem 0;
+    border-top: 2px solid var(--idea-green);
+    border-bottom: 1px solid var(--idea-line);
+  }
+
+  .idea-copy {
+    min-width: 0;
+  }
+
+  .idea-feature h2 {
+    margin: 0;
+    padding: 0;
+    color: #202421;
+    border: 0;
+    font-size: 2rem;
+    line-height: 1.3;
+  }
+
+  .idea-feature h2 em {
+    color: var(--idea-green);
+  }
+
+  .idea-subtitle {
+    margin: 0.55rem 0 0;
+    color: var(--idea-muted);
+    font-family: var(--serif);
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  .idea-abstract {
+    margin: 1.35rem 0 0;
+    color: #414641;
+    font-size: 0.9rem;
+    line-height: 1.9;
+  }
+
+  .idea-meta {
+    margin: 1rem 0 0;
+    color: var(--idea-muted);
+    font-size: 0.75rem;
+  }
+
+  .idea-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem 1.2rem;
+    align-items: center;
+    margin-top: 1.5rem;
+    font-size: 0.78rem;
+  }
+
+  .idea-links a {
+    color: var(--idea-green);
+  }
+
+  .idea-links .idea-primary {
+    padding: 0.45rem 0.75rem;
+    color: #fff;
+    background: var(--idea-green);
+    border: 1px solid var(--idea-green);
+    border-radius: 2px;
+  }
+
+  .idea-links .idea-primary:hover {
+    background: #173c32;
+  }
+
+  .idea-figure {
+    min-width: 0;
+    margin: 0;
+  }
+
+  .idea-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #f4ecdc;
+    border: 1px solid #ded5c3;
+  }
+
+  .idea-figure figcaption {
+    margin-top: 0.55rem;
+    color: var(--idea-muted);
+    font-size: 0.7rem;
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  .idea-outline {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin: 0 0 2.5rem;
+  }
+
+  .idea-outline a {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    padding: 1.1rem 1rem;
+    color: #303630;
+    background: #f3f3ed;
+    border: 0;
+    border-top: 2px solid #bdc9c1;
+  }
+
+  .idea-outline a:hover {
+    background: #ecefe9;
+    border-top-color: var(--idea-green);
+  }
+
+  .idea-outline span {
+    color: var(--idea-gold);
+    font-family: var(--serif);
+    font-size: 0.78rem;
+    font-style: italic;
+  }
+
+  .idea-outline strong {
+    margin-top: 0.55rem;
+    font-family: var(--serif);
+    font-size: 0.92rem;
+    font-weight: 500;
+    line-height: 1.55;
+  }
+
+  .idea-outline small {
+    margin-top: 0.45rem;
+    color: var(--idea-muted);
+    font-size: 0.7rem;
+    line-height: 1.65;
+  }
+
+  .ideas-note {
+    max-width: 45rem;
+    margin-top: 1rem;
+    padding-top: 1.25rem;
+    color: var(--idea-muted);
+    border-top: 1px solid var(--idea-line);
+    font-size: 0.77rem;
+    line-height: 1.75;
+  }
+
+  @media (max-width: 760px) {
+    .idea-feature {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .idea-figure {
+      max-width: 27rem;
+    }
+
+    .idea-outline {
+      grid-template-columns: 1fr;
+      gap: 0.7rem;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .ideas-hero {
+      padding-top: 0;
+    }
+
+    .ideas-hero h1 {
+      font-size: 2.7rem;
+    }
+
+    .ideas-intro {
+      font-size: 0.96rem;
+    }
+
+    .idea-feature {
+      margin-top: 2.2rem;
+      padding: 1.8rem 0;
+    }
+
+    .idea-feature h2 {
+      font-size: 1.65rem;
+    }
+
+    .idea-abstract {
+      font-size: 0.86rem;
+    }
+  }
+
+  @media print {
+    .idea-links,
+    .idea-outline {
+      display: none;
+    }
+
+    .idea-feature {
+      break-inside: avoid;
+    }
+  }
+</style>
