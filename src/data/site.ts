@@ -16,7 +16,7 @@ export const SITE = {
     // "https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=XXXX",
     // "https://orcid.org/0000-0000-0000-0000",
   ],
-  lastUpdated: "2026-12-14",
+  lastUpdated: "2026-12-16",
 };
 
 export const NAV = [
